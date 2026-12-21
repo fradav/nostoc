@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net10.0;netstandard2.0</TargetFrameworks>
+    <!-- netstandard2.0 = the FABLE arm compiled as a real assembly. It is
+         what a Fable consumer (whose project targets netstandard2.0)
+         restores: real IntelliSense symbols, while `dotnet fable`
+         recompiles the packaged fable/ sources. The net10.0 build is the
+         .NET arm (Aardvark backend). -->
+    <DefineConstants Condition="'$(TargetFramework)' == 'netstandard2.0'">$(DefineConstants);FABLE_COMPILER</DefineConstants>
+    <Description>Portable adaptive system — aval/aset/amap/alist mirroring FSharp.Data.Adaptive on .NET and wombat.adaptive on web.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Adaptive.fs" />
+    <Compile Include="Traceable.fs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Aardvark.Portable.Backend.Wombat\Aardvark.Portable.Backend.Wombat.fsproj" />
+    <!-- Traceable.fs's ChangeableModel* use the HashMap/IndexList modules
+         that live in Collections (same FSharp.Data.Adaptive namespace). -->
+    <ProjectReference Include="..\Aardvark.Portable.Collections\Aardvark.Portable.Collections.fsproj" />
+  </ItemGroup>
+  <!-- .NET-only: the #else arm forwards to the real FSharp.Data.Adaptive.
+       Excluded from the Fable crack so its incompatible Fable dist never
+       enters the compile (the FSharp.Data.Adaptive namespace is owned on
+       Fable by the wombat-backed shim). -->
+  <ItemGroup Condition="!$(DefineConstants.Contains('FABLE_COMPILER'))">
+    <PackageReference Include="FSharp.Data.Adaptive" Version="1.2.26" />
+  </ItemGroup>
+  <Import Project="..\..\.paket\Paket.Restore.targets" />
+</Project>
