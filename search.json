@@ -277,7 +277,7 @@
     "href": "index.html#install-the-extension",
     "title": "Make Quarto documents reactive with Nostoc",
     "section": "Install the extension",
-    "text": "Install the extension\nInstall Quarto 1.11 or newer, then copy _extensions/nostoc from the Nostoc repository into your project (the extension is not yet published to a quarto add repository).",
+    "text": "Install the extension\nInstall Quarto 1.11 or newer, then add the extension to your project:\nquarto add fradav/nostoc-quarto",
     "crumbs": [
       "Guide"
     ]
