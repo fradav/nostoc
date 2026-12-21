@@ -31,9 +31,11 @@ Changing the slider recomputes the dependent cell in the browser through
 
 ## Install the extension
 
-Install Quarto 1.11 or newer, then copy `_extensions/nostoc` from the Nostoc
-repository into your project (the extension is not yet published to a
-`quarto add` repository).
+Install Quarto 1.11 or newer, then add the extension to your project:
+
+```bash
+quarto add fradav/nostoc-quarto
+```
 
 ## Create a reactive page
 

@@ -21,6 +21,9 @@ cells inside Quarto documents, compiled to browser ES modules and hydrated as
 Requirements: Quarto ≥ 1.11 and a .NET SDK (`dotnet`).
 
 ```bash
+# install the extension into another Quarto project
+quarto add fradav/nostoc-quarto
+
 # render the demo page
 quarto render example.qmd
 
