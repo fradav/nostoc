@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net10.0;netstandard2.0</TargetFrameworks>
+    <!-- netstandard2.0 = the FABLE arm compiled as a real assembly. It is
+         what a Fable consumer (whose project targets netstandard2.0)
+         restores: real IntelliSense symbols, while `dotnet fable`
+         recompiles the packaged fable/ sources. The net10.0 build is the
+         .NET arm (Aardvark backend). -->
+    <DefineConstants Condition="'$(TargetFramework)' == 'netstandard2.0'">$(DefineConstants);FABLE_COMPILER</DefineConstants>
+    <Description>Fable-only bindings to wombat.* TypeScript packages. Imports wombat.base / wombat.adaptive / wombat.rendering / wombat.shader / wombat.dom and exposes them as F# types/functions consumed by the Aardvark.Portable.* projects.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="WombatBase.fs" />
+    <Compile Include="WombatAdaptive.fs" />
+    <Compile Include="WombatRendering.fs" />
+    <Compile Include="WombatShader.fs" />
+    <Compile Include="WombatDom.fs" />
+  </ItemGroup>
+  <Import Project="..\..\.paket\Paket.Restore.targets" />
+</Project>

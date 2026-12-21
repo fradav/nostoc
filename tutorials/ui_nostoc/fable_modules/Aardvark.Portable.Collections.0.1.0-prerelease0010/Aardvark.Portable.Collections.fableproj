@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net10.0;netstandard2.0</TargetFrameworks>
+    <!-- netstandard2.0 = the FABLE arm compiled as a real assembly. It is
+         what a Fable consumer (whose project targets netstandard2.0)
+         restores: real IntelliSense symbols, while `dotnet fable`
+         recompiles the packaged fable/ sources. The net10.0 build is the
+         .NET arm (Aardvark backend). -->
+    <DefineConstants Condition="'$(TargetFramework)' == 'netstandard2.0'">$(DefineConstants);FABLE_COMPILER</DefineConstants>
+    <Description>Portable persistent collections — HashSet/HashMap/IndexList mirroring FSharp.Data.Adaptive on .NET and wombat.adaptive on web.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Collections.fs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Aardvark.Portable.Backend.Wombat\Aardvark.Portable.Backend.Wombat.fsproj" />
+  </ItemGroup>
+  <!-- .NET-only (see Aardvark.Portable.Adaptive for the rationale). -->
+  <ItemGroup Condition="!$(DefineConstants.Contains('FABLE_COMPILER'))">
+    <PackageReference Include="FSharp.Data.Adaptive" Version="1.2.26" />
+  </ItemGroup>
+  <Import Project="..\..\.paket\Paket.Restore.targets" />
+</Project>
