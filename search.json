@@ -1,0 +1,713 @@
+[
+  {
+    "objectID": "tutorials/ui.html",
+    "href": "tutorials/ui.html",
+    "title": "UI",
+    "section": "",
+    "text": "One of Nostoc’s most powerful features is first-class support for interactive user interface elements: interacting with a widget updates its adaptive value, and every adaptive computation that reads it recomputes.\n\n\nEvery widget exposes a Value : aval&lt;'T&gt;.\nThis Nostoc cell needs JavaScript.\nThis Nostoc cell needs JavaScript.\n\n\nThis Nostoc cell needs JavaScript.\nThis Nostoc cell needs JavaScript.\n\n\n\nThis Nostoc cell needs JavaScript.\nThis Nostoc cell needs JavaScript.\n\n\n\nUI.floatSlider works over floats; UI.button counts clicks in its adaptive value.\nThis Nostoc cell needs JavaScript.\nThis Nostoc cell needs JavaScript.\n\n\n\nInterpolating a widget or an Html fragment into an md string embeds it in the rendered Markdown:\nThis Nostoc cell needs JavaScript.\nThis Nostoc cell needs JavaScript.\n\n\n\n\nNostoc is statically typed, so composite containers are ordinary F# values: lists, records, and Layout helpers. Layout.hstack, Layout.vstack, Layout.accordion, and Layout.tabs compose widgets and outputs into one fragment while each widget keeps its own adaptive Value.\nThis Nostoc cell needs JavaScript.\nThis Nostoc cell needs JavaScript.\nThis Nostoc cell needs JavaScript.",
+    "crumbs": [
+      "Tutorials",
+      "UI"
+    ]
+  },
+  {
+    "objectID": "tutorials/ui.html#simple-elements",
+    "href": "tutorials/ui.html#simple-elements",
+    "title": "UI",
+    "section": "",
+    "text": "Every widget exposes a Value : aval&lt;'T&gt;.\nThis Nostoc cell needs JavaScript.\nThis Nostoc cell needs JavaScript.\n\n\nThis Nostoc cell needs JavaScript.\nThis Nostoc cell needs JavaScript.\n\n\n\nThis Nostoc cell needs JavaScript.\nThis Nostoc cell needs JavaScript.\n\n\n\nUI.floatSlider works over floats; UI.button counts clicks in its adaptive value.\nThis Nostoc cell needs JavaScript.\nThis Nostoc cell needs JavaScript.\n\n\n\nInterpolating a widget or an Html fragment into an md string embeds it in the rendered Markdown:\nThis Nostoc cell needs JavaScript.\nThis Nostoc cell needs JavaScript.",
+    "crumbs": [
+      "Tutorials",
+      "UI"
+    ]
+  },
+  {
+    "objectID": "tutorials/ui.html#composite-elements",
+    "href": "tutorials/ui.html#composite-elements",
+    "title": "UI",
+    "section": "",
+    "text": "Nostoc is statically typed, so composite containers are ordinary F# values: lists, records, and Layout helpers. Layout.hstack, Layout.vstack, Layout.accordion, and Layout.tabs compose widgets and outputs into one fragment while each widget keeps its own adaptive Value.\nThis Nostoc cell needs JavaScript.\nThis Nostoc cell needs JavaScript.\nThis Nostoc cell needs JavaScript.",
+    "crumbs": [
+      "Tutorials",
+      "UI"
+    ]
+  },
+  {
+    "objectID": "tutorials/markdown_format.html",
+    "href": "tutorials/markdown_format.html",
+    "title": "Markdown files",
+    "section": "",
+    "text": "Nostoc documents are Quarto Markdown files. Both .qmd and .md files are supported: the engine claims a document when it contains {nostoc} cells, and the nostoc engine can also be selected explicitly in the front matter:\n---\ntitle: Reactive Quarto page\nengine: nostoc\nformat: html\n---\n\n\nCreate a cell with a nostoc fenced code block:\n```{nostoc}\nlet slider = UI.slider(min = 1, max = 10, label = \"Items\")\nslider\n```\nQuarto parses #| options at the top of the cell; the remaining lines are ordinary F#:\n```{nostoc}\n#| echo: true\nlet x = 21\nx * 2\n```\n\n\n\nHide the code but keep the output:\n```{nostoc}\n#| hide-code: true\nlet answer = 42\nanswer\n```\nDisable execution of a cell:\n```{nostoc}\n#| eval: false\nlet disabled = \"no output is produced\"\ndisabled\n```\nShow a cell as source even when it is not valid F#:\n```{nostoc}\n#| unparsable: true\nthis is not valid F# (\n```\nSee cell options for the full list.\n\n\n\nA header in the YAML front matter adds a hidden setup cell compiled before the authored cells:\n---\ntitle: With setup\nengine: nostoc\nheader: |\n  let greeting = \"Hello\"\n---\nThe setup cell’s bindings are available in every cell of the page, but it never produces an island.",
+    "crumbs": [
+      "Tutorials",
+      "Markdown files"
+    ]
+  },
+  {
+    "objectID": "tutorials/markdown_format.html#creating-nostoc-cells",
+    "href": "tutorials/markdown_format.html#creating-nostoc-cells",
+    "title": "Markdown files",
+    "section": "",
+    "text": "Create a cell with a nostoc fenced code block:\n```{nostoc}\nlet slider = UI.slider(min = 1, max = 10, label = \"Items\")\nslider\n```\nQuarto parses #| options at the top of the cell; the remaining lines are ordinary F#:\n```{nostoc}\n#| echo: true\nlet x = 21\nx * 2\n```",
+    "crumbs": [
+      "Tutorials",
+      "Markdown files"
+    ]
+  },
+  {
+    "objectID": "tutorials/markdown_format.html#hiding-and-disabling-cells",
+    "href": "tutorials/markdown_format.html#hiding-and-disabling-cells",
+    "title": "Markdown files",
+    "section": "",
+    "text": "Hide the code but keep the output:\n```{nostoc}\n#| hide-code: true\nlet answer = 42\nanswer\n```\nDisable execution of a cell:\n```{nostoc}\n#| eval: false\nlet disabled = \"no output is produced\"\ndisabled\n```\nShow a cell as source even when it is not valid F#:\n```{nostoc}\n#| unparsable: true\nthis is not valid F# (\n```\nSee cell options for the full list.",
+    "crumbs": [
+      "Tutorials",
+      "Markdown files"
+    ]
+  },
+  {
+    "objectID": "tutorials/markdown_format.html#document-header",
+    "href": "tutorials/markdown_format.html#document-header",
+    "title": "Markdown files",
+    "section": "",
+    "text": "A header in the YAML front matter adds a hidden setup cell compiled before the authored cells:\n---\ntitle: With setup\nengine: nostoc\nheader: |\n  let greeting = \"Hello\"\n---\nThe setup cell’s bindings are available in every cell of the page, but it never produces an island.",
+    "crumbs": [
+      "Tutorials",
+      "Markdown files"
+    ]
+  },
+  {
+    "objectID": "tutorials/layout.html",
+    "href": "tutorials/layout.html",
+    "title": "Layout",
+    "section": "",
+    "text": "Nostoc provides helpers to lay out outputs in rows and columns, accordions, tabs, and callouts.\n\n\nArrange objects into rows and columns with Layout.hstack and Layout.vstack:\nThis Nostoc cell needs JavaScript.\nThis Nostoc cell needs JavaScript.\nCombine hstack with vstack to make grids:\nThis Nostoc cell needs JavaScript.\n\n\nThe presentation of stacked elements can be customized with justify, align, gap, and wrap:\nThis Nostoc cell needs JavaScript.\nThis Nostoc cell needs JavaScript.\nThis Nostoc cell needs JavaScript.\nThis Nostoc cell needs JavaScript.\nJustifying Html. While you can center or right-justify any object using Layout.hstack, Html fragments have shortcuts via Center(), Right(), and Left():\nThis Nostoc cell needs JavaScript.\nThis Nostoc cell needs JavaScript.\n\n\n\n\nCreate expandable shelves of content with Layout.accordion:\nThis Nostoc cell needs JavaScript.\nThis Nostoc cell needs JavaScript.\n\n\n\nUse Layout.tabs to display multiple objects in a single tabbed output:\nThis Nostoc cell needs JavaScript.\n\n\n\nTurn any Markdown or HTML into an emphasized callout with the Callout method:\nThis Nostoc cell needs JavaScript.\nThis Nostoc cell needs JavaScript.\n\n\n\nDisplay a nested value with Layout.tree:\nThis Nostoc cell needs JavaScript.",
+    "crumbs": [
+      "Tutorials",
+      "Layout"
+    ]
+  },
+  {
+    "objectID": "tutorials/layout.html#rows-and-columns",
+    "href": "tutorials/layout.html#rows-and-columns",
+    "title": "Layout",
+    "section": "",
+    "text": "Arrange objects into rows and columns with Layout.hstack and Layout.vstack:\nThis Nostoc cell needs JavaScript.\nThis Nostoc cell needs JavaScript.\nCombine hstack with vstack to make grids:\nThis Nostoc cell needs JavaScript.\n\n\nThe presentation of stacked elements can be customized with justify, align, gap, and wrap:\nThis Nostoc cell needs JavaScript.\nThis Nostoc cell needs JavaScript.\nThis Nostoc cell needs JavaScript.\nThis Nostoc cell needs JavaScript.\nJustifying Html. While you can center or right-justify any object using Layout.hstack, Html fragments have shortcuts via Center(), Right(), and Left():\nThis Nostoc cell needs JavaScript.\nThis Nostoc cell needs JavaScript.",
+    "crumbs": [
+      "Tutorials",
+      "Layout"
+    ]
+  },
+  {
+    "objectID": "tutorials/layout.html#accordion",
+    "href": "tutorials/layout.html#accordion",
+    "title": "Layout",
+    "section": "",
+    "text": "Create expandable shelves of content with Layout.accordion:\nThis Nostoc cell needs JavaScript.\nThis Nostoc cell needs JavaScript.",
+    "crumbs": [
+      "Tutorials",
+      "Layout"
+    ]
+  },
+  {
+    "objectID": "tutorials/layout.html#tabs",
+    "href": "tutorials/layout.html#tabs",
+    "title": "Layout",
+    "section": "",
+    "text": "Use Layout.tabs to display multiple objects in a single tabbed output:\nThis Nostoc cell needs JavaScript.",
+    "crumbs": [
+      "Tutorials",
+      "Layout"
+    ]
+  },
+  {
+    "objectID": "tutorials/layout.html#callout",
+    "href": "tutorials/layout.html#callout",
+    "title": "Layout",
+    "section": "",
+    "text": "Turn any Markdown or HTML into an emphasized callout with the Callout method:\nThis Nostoc cell needs JavaScript.\nThis Nostoc cell needs JavaScript.",
+    "crumbs": [
+      "Tutorials",
+      "Layout"
+    ]
+  },
+  {
+    "objectID": "tutorials/layout.html#tree",
+    "href": "tutorials/layout.html#tree",
+    "title": "Layout",
+    "section": "",
+    "text": "Display a nested value with Layout.tree:\nThis Nostoc cell needs JavaScript.",
+    "crumbs": [
+      "Tutorials",
+      "Layout"
+    ]
+  },
+  {
+    "objectID": "tutorials/index.html",
+    "href": "tutorials/index.html",
+    "title": "Nostoc tutorials",
+    "section": "",
+    "text": "Open a tutorial. Nostoc brings marimo-style reactive cells to Quarto in F#.\nRecommended sequence:\n\nintro\ndataflow\nui\nmarkdown\nplots\nlayout\ncell options\nfileformat\nexternal dependencies\nmarkdown files\nfor Jupyter users\n\n\n\n\n\n\n Back to top",
+    "crumbs": [
+      "Tutorials"
+    ]
+  },
+  {
+    "objectID": "tutorials/fileformat.html",
+    "href": "tutorials/fileformat.html",
+    "title": "File format",
+    "section": "",
+    "text": "Nostoc documents are ordinary Quarto Markdown (.qmd or .md) files. Reactive cells are written as {nostoc} fenced code blocks. Everything else is regular Quarto prose, headings, figures, and code blocks.\n\n\nConsider a page with these cells:\n```{nostoc}\nlet sayHello (name: string) = sprintf \"Hello, %s!\" name\n```\n\n```{nostoc}\nlet text = UI.text(value = sayHello \"World\", label = \"Greeting\")\ntext\n```\n\n```{nostoc}\nadaptive {\n    let! value = text.Value\n    return md (\"You typed: `\" + value + \"`\")\n}\n```\nHere is the same sequence rendered live:\nThis Nostoc cell needs JavaScript.\nThis Nostoc cell needs JavaScript.\nThis Nostoc cell needs JavaScript.\n\n\n\nAt render time the engine:\n\ncollects every {nostoc} cell and its options,\nruns the F# analyzer (FSharp.Compiler.Service), which parses each cell and generates one F# module per cell,\ngenerates Prelude.fs, CellNNN.fs, App.fs, and QuartoCells.fsproj in a scratch directory,\ncompiles the project with dotnet fable to browser ESM under &lt;doc&gt;_nostoc/,\nreplaces each cell in the Markdown with a &lt;nostoc-island&gt; element (and its echoed source when requested), and\ninjects the runtime stylesheet, an import map for bare npm specifiers, and &lt;doc&gt;_nostoc/App.js in the page header.\n\nIn the browser, App.js imports the cell modules in order and calls Nostoc.start appId, which hydrates every island of the page and renders the recorded outputs.\n\n\n\nThis Nostoc cell needs JavaScript.\n\n\n\nFor a document index.qmd, the engine writes index_nostoc/ next to the HTML output with the compiled JavaScript modules (App.js, Cell001.js, Prelude.js, …) and their source maps. Those files are the page’s browser app and must be published with the HTML.\n\n\n\nPrefix helper names with _ when several cells need their own copy:\nThis Nostoc cell needs JavaScript.\nThis Nostoc cell needs JavaScript.\nBoth cells compile and run; the analyzer treats _helper as cell-private.",
+    "crumbs": [
+      "Tutorials",
+      "File format"
+    ]
+  },
+  {
+    "objectID": "tutorials/fileformat.html#example",
+    "href": "tutorials/fileformat.html#example",
+    "title": "File format",
+    "section": "",
+    "text": "Consider a page with these cells:\n```{nostoc}\nlet sayHello (name: string) = sprintf \"Hello, %s!\" name\n```\n\n```{nostoc}\nlet text = UI.text(value = sayHello \"World\", label = \"Greeting\")\ntext\n```\n\n```{nostoc}\nadaptive {\n    let! value = text.Value\n    return md (\"You typed: `\" + value + \"`\")\n}\n```\nHere is the same sequence rendered live:\nThis Nostoc cell needs JavaScript.\nThis Nostoc cell needs JavaScript.\nThis Nostoc cell needs JavaScript.",
+    "crumbs": [
+      "Tutorials",
+      "File format"
+    ]
+  },
+  {
+    "objectID": "tutorials/fileformat.html#how-a-page-is-compiled",
+    "href": "tutorials/fileformat.html#how-a-page-is-compiled",
+    "title": "File format",
+    "section": "",
+    "text": "At render time the engine:\n\ncollects every {nostoc} cell and its options,\nruns the F# analyzer (FSharp.Compiler.Service), which parses each cell and generates one F# module per cell,\ngenerates Prelude.fs, CellNNN.fs, App.fs, and QuartoCells.fsproj in a scratch directory,\ncompiles the project with dotnet fable to browser ESM under &lt;doc&gt;_nostoc/,\nreplaces each cell in the Markdown with a &lt;nostoc-island&gt; element (and its echoed source when requested), and\ninjects the runtime stylesheet, an import map for bare npm specifiers, and &lt;doc&gt;_nostoc/App.js in the page header.\n\nIn the browser, App.js imports the cell modules in order and calls Nostoc.start appId, which hydrates every island of the page and renders the recorded outputs.",
+    "crumbs": [
+      "Tutorials",
+      "File format"
+    ]
+  },
+  {
+    "objectID": "tutorials/fileformat.html#properties",
+    "href": "tutorials/fileformat.html#properties",
+    "title": "File format",
+    "section": "",
+    "text": "This Nostoc cell needs JavaScript.",
+    "crumbs": [
+      "Tutorials",
+      "File format"
+    ]
+  },
+  {
+    "objectID": "tutorials/fileformat.html#generated-artifacts",
+    "href": "tutorials/fileformat.html#generated-artifacts",
+    "title": "File format",
+    "section": "",
+    "text": "For a document index.qmd, the engine writes index_nostoc/ next to the HTML output with the compiled JavaScript modules (App.js, Cell001.js, Prelude.js, …) and their source maps. Those files are the page’s browser app and must be published with the HTML.",
+    "crumbs": [
+      "Tutorials",
+      "File format"
+    ]
+  },
+  {
+    "objectID": "tutorials/fileformat.html#privacy-and-reuse",
+    "href": "tutorials/fileformat.html#privacy-and-reuse",
+    "title": "File format",
+    "section": "",
+    "text": "Prefix helper names with _ when several cells need their own copy:\nThis Nostoc cell needs JavaScript.\nThis Nostoc cell needs JavaScript.\nBoth cells compile and run; the analyzer treats _helper as cell-private.",
+    "crumbs": [
+      "Tutorials",
+      "File format"
+    ]
+  },
+  {
+    "objectID": "tutorials/dataflow.html",
+    "href": "tutorials/dataflow.html",
+    "title": "Dataflow",
+    "section": "",
+    "text": "Reactivity in Nostoc is based on adaptive values. Widgets own a cval; their Value property exposes an aval&lt;'T&gt;. Adaptive computations built with adaptive { ... }, AVal.map, or AVal.bind depend on those values, and the browser runtime re-renders every island whose output is an adaptive value when it changes.\n\n\nAt render time the Nostoc analyzer parses each {nostoc} cell with FSharp.Compiler.Service and generates one F# module per cell. Each module opens the previous cell modules, so a binding defined in an earlier cell is visible in a later cell:\nThis Nostoc cell needs JavaScript.\nThis Nostoc cell needs JavaScript.\nThe next cell reads both widgets with the adaptive computation expression and returns an adaptive Html fragment:\nThis Nostoc cell needs JavaScript.\n\n\n\nLike marimo, Nostoc keeps global names unique: the analyzer rejects a page where two cells define the same top-level name (names starting with _ are private and exempt). Unlike marimo, cells are not topologically reordered: the generated modules are compiled in source order, so define a value before you use it.\nThe adaptive graph is built at runtime by FSharp.Data.Adaptive:\n\nwidgets hold cvals updated inside transact,\navals are derived with AVal.map, AVal.bind, or the adaptive CE,\nthe runtime subscribes with AVal.addCallback and re-renders the island when the value changes.\n\nThis Nostoc cell needs JavaScript.\nThis Nostoc cell needs JavaScript.\nThis Nostoc cell needs JavaScript.\n\n\n\nThe adaptive rule has useful consequences:\n\nOne source of truth. Widget state lives in cvals; derived values are recomputed from it.\nNo manual re-run. Cells do not need a run button; changing a widget invalidates the adaptive computations that read it.\nComposability. Any F# function can build an aval from other avals, including Plot.line data, Markdown fragments, and layout nodes.\n\nThis Nostoc cell needs JavaScript.",
+    "crumbs": [
+      "Tutorials",
+      "Dataflow"
+    ]
+  },
+  {
+    "objectID": "tutorials/dataflow.html#cells-and-modules",
+    "href": "tutorials/dataflow.html#cells-and-modules",
+    "title": "Dataflow",
+    "section": "",
+    "text": "At render time the Nostoc analyzer parses each {nostoc} cell with FSharp.Compiler.Service and generates one F# module per cell. Each module opens the previous cell modules, so a binding defined in an earlier cell is visible in a later cell:\nThis Nostoc cell needs JavaScript.\nThis Nostoc cell needs JavaScript.\nThe next cell reads both widgets with the adaptive computation expression and returns an adaptive Html fragment:\nThis Nostoc cell needs JavaScript.",
+    "crumbs": [
+      "Tutorials",
+      "Dataflow"
+    ]
+  },
+  {
+    "objectID": "tutorials/dataflow.html#references-and-definitions",
+    "href": "tutorials/dataflow.html#references-and-definitions",
+    "title": "Dataflow",
+    "section": "",
+    "text": "Like marimo, Nostoc keeps global names unique: the analyzer rejects a page where two cells define the same top-level name (names starting with _ are private and exempt). Unlike marimo, cells are not topologically reordered: the generated modules are compiled in source order, so define a value before you use it.\nThe adaptive graph is built at runtime by FSharp.Data.Adaptive:\n\nwidgets hold cvals updated inside transact,\navals are derived with AVal.map, AVal.bind, or the adaptive CE,\nthe runtime subscribes with AVal.addCallback and re-renders the island when the value changes.\n\nThis Nostoc cell needs JavaScript.\nThis Nostoc cell needs JavaScript.\nThis Nostoc cell needs JavaScript.",
+    "crumbs": [
+      "Tutorials",
+      "Dataflow"
+    ]
+  },
+  {
+    "objectID": "tutorials/dataflow.html#dataflow-programming",
+    "href": "tutorials/dataflow.html#dataflow-programming",
+    "title": "Dataflow",
+    "section": "",
+    "text": "The adaptive rule has useful consequences:\n\nOne source of truth. Widget state lives in cvals; derived values are recomputed from it.\nNo manual re-run. Cells do not need a run button; changing a widget invalidates the adaptive computations that read it.\nComposability. Any F# function can build an aval from other avals, including Plot.line data, Markdown fragments, and layout nodes.\n\nThis Nostoc cell needs JavaScript.",
+    "crumbs": [
+      "Tutorials",
+      "Dataflow"
+    ]
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Make Quarto documents reactive with Nostoc",
+    "section": "",
+    "text": "Quarto turns Markdown into websites, books, presentations, and other publication formats. nostoc-quarto adds reactive F# cells to those publications.\nThe extension compiles each document’s {nostoc} cells with Fable into one browser app. Quarto places each cell’s island at its authored position and publishes the surrounding document.\nChanging the slider recomputes the dependent cell in the browser through FSharp.Data.Adaptive.",
+    "crumbs": [
+      "Guide"
+    ]
+  },
+  {
+    "objectID": "index.html#install-the-extension",
+    "href": "index.html#install-the-extension",
+    "title": "Make Quarto documents reactive with Nostoc",
+    "section": "Install the extension",
+    "text": "Install the extension\nInstall Quarto 1.11 or newer, then copy _extensions/nostoc from the Nostoc repository into your project (the extension is not yet published to a quarto add repository).",
+    "crumbs": [
+      "Guide"
+    ]
+  },
+  {
+    "objectID": "index.html#create-a-reactive-page",
+    "href": "index.html#create-a-reactive-page",
+    "title": "Make Quarto documents reactive with Nostoc",
+    "section": "Create a reactive page",
+    "text": "Create a reactive page\nCreate index.qmd:\n---\ntitle: Reactive Quarto page\nengine: nostoc\nformat: html\n---\n\n```{nostoc}\nlet slider = UI.slider(min = 1, max = 10, label = \"Items\")\nslider\n```\n\n```{nostoc}\nadaptive {\n    let! n = slider.Value\n    return md $\"The slider is set to **{n}**.\"\n}\n```\nPreview the page:\nquarto preview\nHTML output remains interactive in the browser. For non-HTML formats the engine echoes the cell source, because Nostoc cells execute in the browser rather than in a server-side kernel.\nUse the tutorials in the sidebar to explore dataflow, UI elements, Markdown, plots, layouts, cell options, the file format, and external dependencies inside Quarto.",
+    "crumbs": [
+      "Guide"
+    ]
+  },
+  {
+    "objectID": "tutorials/cell_options.html",
+    "href": "tutorials/cell_options.html",
+    "title": "Cell options",
+    "section": "",
+    "text": "Cell options are written as #| lines at the top of a {nostoc} cell, or as attributes on the fence. Document-level options go in the YAML front matter.\n\n\nBy default a cell’s code is hidden and its output is shown. Add #| echo: true to display the code:\nlet hidden = 40 + 2\nhidden\nThis Nostoc cell needs JavaScript.\n#| hide-code: true hides the code even when echo is requested; #| editor: true is a synonym for showing the code:\nThis Nostoc cell needs JavaScript.\n\n\n\n#| output: false and #| hide-output: true keep the code but suppress the island output:\n\"This cell echoes its code but hides its output.\"\n\"Output hidden with hide-output.\"\n#| include: false removes both the code and the output from the document.\n\n\n\n#| eval: false skips the cell’s output while keeping its declarations available to later cells:\nlet skipped = 42\n\"This output is skipped because eval: false.\"\nskipped + 1\nThis Nostoc cell needs JavaScript.\n#| disabled: true behaves like eval: false.\n\n\n\n#| unparsable: true shows the cell source as-is and excludes it from the F# compilation:\nthis is not valid F# (\n\n\n\n#| name: my-cell adds a data-nostoc-name attribute to the cell’s island, and #| column: 2 adds a data-nostoc-column attribute for custom styling:\n\"The island carries `data-nostoc-name` and `data-nostoc-column`.\"\nThis Nostoc cell needs JavaScript.\n\n\n\nIn the YAML front matter you can set:\n\neval: false to disable execution for the whole document (cells are echoed when echo: true is set),\necho: true, output: true, include: true, hide-code: true, and hide-output: true as defaults for every cell,\nheader: | to add a hidden setup cell before the authored cells.\n\n---\ntitle: My page\nengine: nostoc\necho: true\nheader: |\n  let greeting = \"Hello from the header\"\n---\n\n\n\nAn exception in a cell’s output expression is displayed inside that cell’s island. Other cells keep working:\nfailwith \"This cell throws at runtime; the error is shown in its island.\"\nThis Nostoc cell needs JavaScript.\n\"Later cells still render.\"\nThis Nostoc cell needs JavaScript.\n\n\n\nNostoc cells execute in the browser, so for non-HTML formats (PDF, DOCX, etc.) the engine echoes the cell source by default instead of emitting islands.",
+    "crumbs": [
+      "Tutorials",
+      "Cell options"
+    ]
+  },
+  {
+    "objectID": "tutorials/cell_options.html#echoing-and-hiding-code",
+    "href": "tutorials/cell_options.html#echoing-and-hiding-code",
+    "title": "Cell options",
+    "section": "",
+    "text": "By default a cell’s code is hidden and its output is shown. Add #| echo: true to display the code:\nlet hidden = 40 + 2\nhidden\nThis Nostoc cell needs JavaScript.\n#| hide-code: true hides the code even when echo is requested; #| editor: true is a synonym for showing the code:\nThis Nostoc cell needs JavaScript.",
+    "crumbs": [
+      "Tutorials",
+      "Cell options"
+    ]
+  },
+  {
+    "objectID": "tutorials/cell_options.html#hiding-output",
+    "href": "tutorials/cell_options.html#hiding-output",
+    "title": "Cell options",
+    "section": "",
+    "text": "#| output: false and #| hide-output: true keep the code but suppress the island output:\n\"This cell echoes its code but hides its output.\"\n\"Output hidden with hide-output.\"\n#| include: false removes both the code and the output from the document.",
+    "crumbs": [
+      "Tutorials",
+      "Cell options"
+    ]
+  },
+  {
+    "objectID": "tutorials/cell_options.html#disabling-execution",
+    "href": "tutorials/cell_options.html#disabling-execution",
+    "title": "Cell options",
+    "section": "",
+    "text": "#| eval: false skips the cell’s output while keeping its declarations available to later cells:\nlet skipped = 42\n\"This output is skipped because eval: false.\"\nskipped + 1\nThis Nostoc cell needs JavaScript.\n#| disabled: true behaves like eval: false.",
+    "crumbs": [
+      "Tutorials",
+      "Cell options"
+    ]
+  },
+  {
+    "objectID": "tutorials/cell_options.html#unparsable-cells",
+    "href": "tutorials/cell_options.html#unparsable-cells",
+    "title": "Cell options",
+    "section": "",
+    "text": "#| unparsable: true shows the cell source as-is and excludes it from the F# compilation:\nthis is not valid F# (",
+    "crumbs": [
+      "Tutorials",
+      "Cell options"
+    ]
+  },
+  {
+    "objectID": "tutorials/cell_options.html#naming-and-columns",
+    "href": "tutorials/cell_options.html#naming-and-columns",
+    "title": "Cell options",
+    "section": "",
+    "text": "#| name: my-cell adds a data-nostoc-name attribute to the cell’s island, and #| column: 2 adds a data-nostoc-column attribute for custom styling:\n\"The island carries `data-nostoc-name` and `data-nostoc-column`.\"\nThis Nostoc cell needs JavaScript.",
+    "crumbs": [
+      "Tutorials",
+      "Cell options"
+    ]
+  },
+  {
+    "objectID": "tutorials/cell_options.html#document-options",
+    "href": "tutorials/cell_options.html#document-options",
+    "title": "Cell options",
+    "section": "",
+    "text": "In the YAML front matter you can set:\n\neval: false to disable execution for the whole document (cells are echoed when echo: true is set),\necho: true, output: true, include: true, hide-code: true, and hide-output: true as defaults for every cell,\nheader: | to add a hidden setup cell before the authored cells.\n\n---\ntitle: My page\nengine: nostoc\necho: true\nheader: |\n  let greeting = \"Hello from the header\"\n---",
+    "crumbs": [
+      "Tutorials",
+      "Cell options"
+    ]
+  },
+  {
+    "objectID": "tutorials/cell_options.html#errors",
+    "href": "tutorials/cell_options.html#errors",
+    "title": "Cell options",
+    "section": "",
+    "text": "An exception in a cell’s output expression is displayed inside that cell’s island. Other cells keep working:\nfailwith \"This cell throws at runtime; the error is shown in its island.\"\nThis Nostoc cell needs JavaScript.\n\"Later cells still render.\"\nThis Nostoc cell needs JavaScript.",
+    "crumbs": [
+      "Tutorials",
+      "Cell options"
+    ]
+  },
+  {
+    "objectID": "tutorials/cell_options.html#non-html-formats",
+    "href": "tutorials/cell_options.html#non-html-formats",
+    "title": "Cell options",
+    "section": "",
+    "text": "Nostoc cells execute in the browser, so for non-HTML formats (PDF, DOCX, etc.) the engine echoes the cell source by default instead of emitting islands.",
+    "crumbs": [
+      "Tutorials",
+      "Cell options"
+    ]
+  },
+  {
+    "objectID": "tutorials/external_dependencies.html",
+    "href": "tutorials/external_dependencies.html",
+    "title": "External dependencies",
+    "section": "",
+    "text": "Nostoc cells are compiled with Fable, so they can use Fable-compatible NuGet packages. Declare a package in a cell with a #r \"nuget: ...\" line:\n#r \"nuget: Fable.SimpleJson, 3.24.0\"\nopen Fable.SimpleJson\n\nlet json = SimpleJson.parse \"\"\"{\"a\": 1, \"b\": 2}\"\"\"\nlet pairs =\n    match json with\n    | JObject fields -&gt;\n        fields\n        |&gt; Map.toList\n        |&gt; List.map (fun (key, value) -&gt;\n            match value with\n            | JNumber n -&gt; key, int n\n            | _ -&gt; key, 0)\n    | _ -&gt; []\npairs\nThe engine scans cells for #r \"nuget: Package, Version\" lines, adds the matching &lt;PackageReference&gt; to the generated Fable project, and strips the directive before the cell is parsed. The package must support Fable (pure F# packages generally do; .NET-only libraries do not run in the browser).\n\n\n#r \"nuget: Fable.SimpleJson, 3.24.0\"\nopen Fable.SimpleJson\n\nlet json = SimpleJson.parse \"\"\"{\"a\": 1, \"b\": 2}\"\"\"\nlet pairs =\n    match json with\n    | JObject fields -&gt;\n        fields\n        |&gt; Map.toList\n        |&gt; List.map (fun (key, value) -&gt;\n            match value with\n            | JNumber n -&gt; key, int n\n            | _ -&gt; key, 0)\n    | _ -&gt; []\npairs\nThis Nostoc cell needs JavaScript.\n#r \"nuget: Fable.SimpleJson, 3.24.0\"\nopen Fable.SimpleJson\n\nlet encoded = SimpleJson.toString (JArray [ JString \"a\"; JNumber 2.0; JBool true ])\nencoded\nThis Nostoc cell needs JavaScript.\n\n\n\nThe compiled JavaScript is scanned for bare npm imports. The engine writes an import map in the page header that resolves bare specifiers through esm.sh. The prelude itself uses this to load @aardworx/wombat.adaptive (the Fable runtime for FSharp.Data.Adaptive).\n\n\n\nEvery generated project already references:\n\nFable.Core\nFable.Browser.Dom\nAardvark.Portable.Adaptive\n\nso cells can use open Fable.Core, open Browser.Dom, and open FSharp.Data.Adaptive without any #r line.",
+    "crumbs": [
+      "Tutorials",
+      "External dependencies"
+    ]
+  },
+  {
+    "objectID": "tutorials/external_dependencies.html#example",
+    "href": "tutorials/external_dependencies.html#example",
+    "title": "External dependencies",
+    "section": "",
+    "text": "#r \"nuget: Fable.SimpleJson, 3.24.0\"\nopen Fable.SimpleJson\n\nlet json = SimpleJson.parse \"\"\"{\"a\": 1, \"b\": 2}\"\"\"\nlet pairs =\n    match json with\n    | JObject fields -&gt;\n        fields\n        |&gt; Map.toList\n        |&gt; List.map (fun (key, value) -&gt;\n            match value with\n            | JNumber n -&gt; key, int n\n            | _ -&gt; key, 0)\n    | _ -&gt; []\npairs\nThis Nostoc cell needs JavaScript.\n#r \"nuget: Fable.SimpleJson, 3.24.0\"\nopen Fable.SimpleJson\n\nlet encoded = SimpleJson.toString (JArray [ JString \"a\"; JNumber 2.0; JBool true ])\nencoded\nThis Nostoc cell needs JavaScript.",
+    "crumbs": [
+      "Tutorials",
+      "External dependencies"
+    ]
+  },
+  {
+    "objectID": "tutorials/external_dependencies.html#browser-packages",
+    "href": "tutorials/external_dependencies.html#browser-packages",
+    "title": "External dependencies",
+    "section": "",
+    "text": "The compiled JavaScript is scanned for bare npm imports. The engine writes an import map in the page header that resolves bare specifiers through esm.sh. The prelude itself uses this to load @aardworx/wombat.adaptive (the Fable runtime for FSharp.Data.Adaptive).",
+    "crumbs": [
+      "Tutorials",
+      "External dependencies"
+    ]
+  },
+  {
+    "objectID": "tutorials/external_dependencies.html#the-prelude-packages",
+    "href": "tutorials/external_dependencies.html#the-prelude-packages",
+    "title": "External dependencies",
+    "section": "",
+    "text": "Every generated project already references:\n\nFable.Core\nFable.Browser.Dom\nAardvark.Portable.Adaptive\n\nso cells can use open Fable.Core, open Browser.Dom, and open FSharp.Data.Adaptive without any #r line.",
+    "crumbs": [
+      "Tutorials",
+      "External dependencies"
+    ]
+  },
+  {
+    "objectID": "tutorials/for_jupyter_users.html",
+    "href": "tutorials/for_jupyter_users.html",
+    "title": "Nostoc for Jupyter users",
+    "section": "",
+    "text": "This page explains important differences between Jupyter and Nostoc. If you are familiar with Jupyter and are trying Nostoc for the first time, read on.\n\n\nThe biggest difference between Jupyter and Nostoc is reactive execution.\nTry moving the slider in the next cell:\nThis Nostoc cell needs JavaScript.\nThis Nostoc cell needs JavaScript.\nNostoc reacts to the change in x and automatically recalculates y.\nExplanation. Widgets expose Value : aval&lt;'T&gt;. Adaptive computations built with adaptive { ... }, AVal.map, or AVal.bind depend on those values; the runtime re-renders the affected islands when the value changes. In contrast, Jupyter requires you to manually run each cell.\n\n\nReactive execution frees you from the tedious task of manually re-running cells. It also keeps code and outputs in sync:\n\nYou don’t have to worry about whether you forgot to re-run a cell.\nWidgets and derived values share one adaptive graph.\n\n\n\n\n\nNostoc comes with a library of UI elements that are synchronized with F# through FSharp.Data.Adaptive:\nThis Nostoc cell needs JavaScript.\nThis Nostoc cell needs JavaScript.\nExplanation. Use UI.slider, UI.text, UI.dropdown, and friends to create widgets. Their Value is an aval, so interactions automatically update every adaptive computation that reads it.\nIn contrast, Jupyter’s lack of reactivity makes IPyWidgets difficult to use.\n\n\n\nNostoc cells run inside a Quarto document. Render it with\nquarto render index.qmd\nand publish the resulting HTML and &lt;doc&gt;_nostoc/ directory. The page is a normal Quarto document that also happens to be interactive.\n\n\n\nNostoc compiles cells in source order: a binding must be defined in an earlier cell before a later cell can use it.\nThis Nostoc cell needs JavaScript.\nThis Nostoc cell needs JavaScript.\nIn contrast, Jupyter notebooks implicitly assume a top-to-bottom execution order, while marimo reorders cells topologically.\n\n\n\nTop-level names must be unique across the cells of a page. The analyzer rejects a page where two cells define the same name:\nThis Nostoc cell needs JavaScript.\nDefining df again in a later cell would be an error. Prefix helper names with _ to make them cell-private and reusable:\nThis Nostoc cell needs JavaScript.\n\n\n\nNostoc compiles cells with Fable and runs them in the browser. There is no Python or .NET process executing cells during the reader’s visit, and for non-HTML formats the engine echoes the cell source instead of evaluating it.",
+    "crumbs": [
+      "Tutorials",
+      "Nostoc for Jupyter users"
+    ]
+  },
+  {
+    "objectID": "tutorials/for_jupyter_users.html#reactive-execution",
+    "href": "tutorials/for_jupyter_users.html#reactive-execution",
+    "title": "Nostoc for Jupyter users",
+    "section": "",
+    "text": "The biggest difference between Jupyter and Nostoc is reactive execution.\nTry moving the slider in the next cell:\nThis Nostoc cell needs JavaScript.\nThis Nostoc cell needs JavaScript.\nNostoc reacts to the change in x and automatically recalculates y.\nExplanation. Widgets expose Value : aval&lt;'T&gt;. Adaptive computations built with adaptive { ... }, AVal.map, or AVal.bind depend on those values; the runtime re-renders the affected islands when the value changes. In contrast, Jupyter requires you to manually run each cell.\n\n\nReactive execution frees you from the tedious task of manually re-running cells. It also keeps code and outputs in sync:\n\nYou don’t have to worry about whether you forgot to re-run a cell.\nWidgets and derived values share one adaptive graph.",
+    "crumbs": [
+      "Tutorials",
+      "Nostoc for Jupyter users"
+    ]
+  },
+  {
+    "objectID": "tutorials/for_jupyter_users.html#interactive-elements-built-in",
+    "href": "tutorials/for_jupyter_users.html#interactive-elements-built-in",
+    "title": "Nostoc for Jupyter users",
+    "section": "",
+    "text": "Nostoc comes with a library of UI elements that are synchronized with F# through FSharp.Data.Adaptive:\nThis Nostoc cell needs JavaScript.\nThis Nostoc cell needs JavaScript.\nExplanation. Use UI.slider, UI.text, UI.dropdown, and friends to create widgets. Their Value is an aval, so interactions automatically update every adaptive computation that reads it.\nIn contrast, Jupyter’s lack of reactivity makes IPyWidgets difficult to use.",
+    "crumbs": [
+      "Tutorials",
+      "Nostoc for Jupyter users"
+    ]
+  },
+  {
+    "objectID": "tutorials/for_jupyter_users.html#shareable-as-documents",
+    "href": "tutorials/for_jupyter_users.html#shareable-as-documents",
+    "title": "Nostoc for Jupyter users",
+    "section": "",
+    "text": "Nostoc cells run inside a Quarto document. Render it with\nquarto render index.qmd\nand publish the resulting HTML and &lt;doc&gt;_nostoc/ directory. The page is a normal Quarto document that also happens to be interactive.",
+    "crumbs": [
+      "Tutorials",
+      "Nostoc for Jupyter users"
+    ]
+  },
+  {
+    "objectID": "tutorials/for_jupyter_users.html#cell-order",
+    "href": "tutorials/for_jupyter_users.html#cell-order",
+    "title": "Nostoc for Jupyter users",
+    "section": "",
+    "text": "Nostoc compiles cells in source order: a binding must be defined in an earlier cell before a later cell can use it.\nThis Nostoc cell needs JavaScript.\nThis Nostoc cell needs JavaScript.\nIn contrast, Jupyter notebooks implicitly assume a top-to-bottom execution order, while marimo reorders cells topologically.",
+    "crumbs": [
+      "Tutorials",
+      "Nostoc for Jupyter users"
+    ]
+  },
+  {
+    "objectID": "tutorials/for_jupyter_users.html#re-assigning-variables",
+    "href": "tutorials/for_jupyter_users.html#re-assigning-variables",
+    "title": "Nostoc for Jupyter users",
+    "section": "",
+    "text": "Top-level names must be unique across the cells of a page. The analyzer rejects a page where two cells define the same name:\nThis Nostoc cell needs JavaScript.\nDefining df again in a later cell would be an error. Prefix helper names with _ to make them cell-private and reusable:\nThis Nostoc cell needs JavaScript.",
+    "crumbs": [
+      "Tutorials",
+      "Nostoc for Jupyter users"
+    ]
+  },
+  {
+    "objectID": "tutorials/for_jupyter_users.html#no-server-side-kernel",
+    "href": "tutorials/for_jupyter_users.html#no-server-side-kernel",
+    "title": "Nostoc for Jupyter users",
+    "section": "",
+    "text": "Nostoc compiles cells with Fable and runs them in the browser. There is no Python or .NET process executing cells during the reader’s visit, and for non-HTML formats the engine echoes the cell source instead of evaluating it.",
+    "crumbs": [
+      "Tutorials",
+      "Nostoc for Jupyter users"
+    ]
+  },
+  {
+    "objectID": "tutorials/intro.html",
+    "href": "tutorials/intro.html",
+    "title": "Intro",
+    "section": "",
+    "text": "This Nostoc cell needs JavaScript.",
+    "crumbs": [
+      "Tutorials",
+      "Intro"
+    ]
+  },
+  {
+    "objectID": "tutorials/intro.html#reactive-execution",
+    "href": "tutorials/intro.html#reactive-execution",
+    "title": "Intro",
+    "section": "1. Reactive execution",
+    "text": "1. Reactive execution\nA Nostoc document is made up of small blocks of F# code called cells.\nEach cell is compiled into a module. Definitions from earlier cells are opened into later cells, so state is shared across the page. When a widget changes, the aval values derived from it recompute, and every island whose output depends on those values re-renders.\nThis Nostoc cell needs JavaScript.\nThis Nostoc cell needs JavaScript.\nReactivity is provided by FSharp.Data.Adaptive: cval, aval, transact, AVal.map, AVal.bind, AVal.addCallback, and the adaptive computation expression. There is no hand-rolled dependency graph or cell re-run scheduler.\nThis Nostoc cell needs JavaScript.",
+    "crumbs": [
+      "Tutorials",
+      "Intro"
+    ]
+  },
+  {
+    "objectID": "tutorials/intro.html#ui-elements",
+    "href": "tutorials/intro.html#ui-elements",
+    "title": "Intro",
+    "section": "2. UI elements",
+    "text": "2. UI elements\nCells can output interactive UI elements. Interacting with a UI element updates its adaptive value, and every adaptive computation that reads it recomputes.\nThis Nostoc cell needs JavaScript.\nThis Nostoc cell needs JavaScript.\nThis Nostoc cell needs JavaScript.",
+    "crumbs": [
+      "Tutorials",
+      "Intro"
+    ]
+  },
+  {
+    "objectID": "tutorials/intro.html#nostoc-is-just-f",
+    "href": "tutorials/intro.html#nostoc-is-just-f",
+    "title": "Intro",
+    "section": "3. Nostoc is just F",
+    "text": "3. Nostoc is just F\nNostoc cells are ordinary F# code, compiled by Fable to browser JavaScript. There is no custom cell syntax: you write F# expressions, let bindings, functions, records, and types. Values are F# values; widgets are F# handles whose Value is an aval&lt;'T&gt;.\nThe generated .qmd source is:\n\neasy to version with git, yielding minimal diffs,\nlegible for both humans and machines,\nformattable with your F# formatter of choice, and\nrendered by Quarto as a normal HTML document with reactive islands.",
+    "crumbs": [
+      "Tutorials",
+      "Intro"
+    ]
+  },
+  {
+    "objectID": "tutorials/intro.html#running-documents",
+    "href": "tutorials/intro.html#running-documents",
+    "title": "Intro",
+    "section": "4. Running documents",
+    "text": "4. Running documents\nRender a document once with:\nquarto render index.qmd\nOr preview it with live reload:\nquarto preview index.qmd\nThe browser app is emitted next to the HTML output in &lt;doc&gt;_nostoc/.",
+    "crumbs": [
+      "Tutorials",
+      "Intro"
+    ]
+  },
+  {
+    "objectID": "tutorials/intro.html#the-nostoc-cell",
+    "href": "tutorials/intro.html#the-nostoc-cell",
+    "title": "Intro",
+    "section": "5. The nostoc cell",
+    "text": "5. The nostoc cell\nAdd a cell with the nostoc fence:\n```{nostoc}\nlet answer = 6 * 7\nanswer\n```\nThe trailing expression of a cell is its output. Call display value to add extra outputs. Cell options such as #| echo: true, #| eval: false, and #| hide-output: true are described in the cell options tutorial.",
+    "crumbs": [
+      "Tutorials",
+      "Intro"
+    ]
+  },
+  {
+    "objectID": "tutorials/intro.html#tips-for-getting-started",
+    "href": "tutorials/intro.html#tips-for-getting-started",
+    "title": "Intro",
+    "section": "6. Tips for getting started",
+    "text": "6. Tips for getting started\nThis Nostoc cell needs JavaScript.",
+    "crumbs": [
+      "Tutorials",
+      "Intro"
+    ]
+  },
+  {
+    "objectID": "tutorials/intro.html#finally-a-fun-fact",
+    "href": "tutorials/intro.html#finally-a-fun-fact",
+    "title": "Intro",
+    "section": "Finally, a fun fact",
+    "text": "Finally, a fun fact\nThe name Nostoc is a genus of cyanobacteria whose filaments clump together into gelatinous colonies, often small spheres. It mirrors the marimo moss ball: strands of algae (or F# cells) that are greater than the sum of their parts when they clump together in a document.",
+    "crumbs": [
+      "Tutorials",
+      "Intro"
+    ]
+  },
+  {
+    "objectID": "tutorials/markdown.html",
+    "href": "tutorials/markdown.html",
+    "title": "Markdown",
+    "section": "",
+    "text": "Use Nostoc’s md function to write Markdown. It renders to HTML in the browser runtime. Inline math such as \\(f : \\mathbf{R} \\to \\mathbf{R}\\) is passed through to MathJax.\nThis Nostoc cell needs JavaScript.\n\n\nThis Nostoc cell needs JavaScript.\n\n\n\nYou can embed LaTeX in Markdown. For example,\nThis Nostoc cell needs JavaScript.\nrenders inline math, while\nThis Nostoc cell needs JavaScript.\nrenders display math.\nThis Nostoc cell needs JavaScript.\n\n\n\nInterpolate F# values into Markdown with F# interpolated strings. Strings are inserted as text; Html fragments (including plots and layouts) and widgets are embedded as rendered HTML:\nThis Nostoc cell needs JavaScript.\nThis Nostoc cell needs JavaScript.\nHtml fragments embed the same way:\nThis Nostoc cell needs JavaScript.\nOther values can be formatted with sprintf or string before interpolation, or returned directly as a cell output.\n\n\n\nHere is a more interesting example that combines Markdown, LaTeX, widgets, and a plot whose contents depend on the widget values:\nThis Nostoc cell needs JavaScript.\nThis Nostoc cell needs JavaScript.",
+    "crumbs": [
+      "Tutorials",
+      "Markdown"
+    ]
+  },
+  {
+    "objectID": "tutorials/markdown.html#lists-tables-and-code",
+    "href": "tutorials/markdown.html#lists-tables-and-code",
+    "title": "Markdown",
+    "section": "",
+    "text": "This Nostoc cell needs JavaScript.",
+    "crumbs": [
+      "Tutorials",
+      "Markdown"
+    ]
+  },
+  {
+    "objectID": "tutorials/markdown.html#latex",
+    "href": "tutorials/markdown.html#latex",
+    "title": "Markdown",
+    "section": "",
+    "text": "You can embed LaTeX in Markdown. For example,\nThis Nostoc cell needs JavaScript.\nrenders inline math, while\nThis Nostoc cell needs JavaScript.\nrenders display math.\nThis Nostoc cell needs JavaScript.",
+    "crumbs": [
+      "Tutorials",
+      "Markdown"
+    ]
+  },
+  {
+    "objectID": "tutorials/markdown.html#interpolating-values",
+    "href": "tutorials/markdown.html#interpolating-values",
+    "title": "Markdown",
+    "section": "",
+    "text": "Interpolate F# values into Markdown with F# interpolated strings. Strings are inserted as text; Html fragments (including plots and layouts) and widgets are embedded as rendered HTML:\nThis Nostoc cell needs JavaScript.\nThis Nostoc cell needs JavaScript.\nHtml fragments embed the same way:\nThis Nostoc cell needs JavaScript.\nOther values can be formatted with sprintf or string before interpolation, or returned directly as a cell output.",
+    "crumbs": [
+      "Tutorials",
+      "Markdown"
+    ]
+  },
+  {
+    "objectID": "tutorials/markdown.html#putting-it-all-together",
+    "href": "tutorials/markdown.html#putting-it-all-together",
+    "title": "Markdown",
+    "section": "",
+    "text": "Here is a more interesting example that combines Markdown, LaTeX, widgets, and a plot whose contents depend on the widget values:\nThis Nostoc cell needs JavaScript.\nThis Nostoc cell needs JavaScript.",
+    "crumbs": [
+      "Tutorials",
+      "Markdown"
+    ]
+  },
+  {
+    "objectID": "tutorials/plots.html",
+    "href": "tutorials/plots.html",
+    "title": "Plots",
+    "section": "",
+    "text": "Nostoc ships a small SVG plotting module in the prelude. Plot.line, Plot.scatter, and Plot.bars return Html fragments, so they work as cell outputs, inside md interpolation, inside layouts, and as adaptive values. No plotting library or external JavaScript is needed.\n\n\nReturn a plot as the last expression of a cell:\nThis Nostoc cell needs JavaScript.\nPlots can be driven by widgets. The adaptive computation rebuilds the plot whenever the slider changes:\nThis Nostoc cell needs JavaScript.\nThis Nostoc cell needs JavaScript.\n\n\n\nThis Nostoc cell needs JavaScript.\nThis Nostoc cell needs JavaScript.\n\n\n\nInterpolate a plot into an md string to place it beside prose:\nThis Nostoc cell needs JavaScript.\n\n\n\nPlot.line, Plot.scatter, and Plot.bars accept width, height, and title optional arguments. The SVG scales to the available width through its viewBox.\nThis Nostoc cell needs JavaScript.",
+    "crumbs": [
+      "Tutorials",
+      "Plots"
+    ]
+  },
+  {
+    "objectID": "tutorials/plots.html#line-plots",
+    "href": "tutorials/plots.html#line-plots",
+    "title": "Plots",
+    "section": "",
+    "text": "Return a plot as the last expression of a cell:\nThis Nostoc cell needs JavaScript.\nPlots can be driven by widgets. The adaptive computation rebuilds the plot whenever the slider changes:\nThis Nostoc cell needs JavaScript.\nThis Nostoc cell needs JavaScript.",
+    "crumbs": [
+      "Tutorials",
+      "Plots"
+    ]
+  },
+  {
+    "objectID": "tutorials/plots.html#scatter-plots-and-bar-charts",
+    "href": "tutorials/plots.html#scatter-plots-and-bar-charts",
+    "title": "Plots",
+    "section": "",
+    "text": "This Nostoc cell needs JavaScript.\nThis Nostoc cell needs JavaScript.",
+    "crumbs": [
+      "Tutorials",
+      "Plots"
+    ]
+  },
+  {
+    "objectID": "tutorials/plots.html#plots-inside-markdown",
+    "href": "tutorials/plots.html#plots-inside-markdown",
+    "title": "Plots",
+    "section": "",
+    "text": "Interpolate a plot into an md string to place it beside prose:\nThis Nostoc cell needs JavaScript.",
+    "crumbs": [
+      "Tutorials",
+      "Plots"
+    ]
+  },
+  {
+    "objectID": "tutorials/plots.html#plot-options",
+    "href": "tutorials/plots.html#plot-options",
+    "title": "Plots",
+    "section": "",
+    "text": "Plot.line, Plot.scatter, and Plot.bars accept width, height, and title optional arguments. The SVG scales to the available width through its viewBox.\nThis Nostoc cell needs JavaScript.",
+    "crumbs": [
+      "Tutorials",
+      "Plots"
+    ]
+  }
+]

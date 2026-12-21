@@ -1,0 +1,15 @@
+
+import { Plot_line_Z4FCACAB, emitOutputSafe, enterCell } from "./Prelude.js";
+import { map, delay, toList } from "./fable_modules/fable-library-js.5.28.0/Seq.js";
+import { rangeDouble } from "./fable_modules/fable-library-js.5.28.0/Range.js";
+
+enterCell("nostoc-plots", "cell-1");
+
+emitOutputSafe(() => Plot_line_Z4FCACAB(toList(delay(() => map((i) => {
+    const x = i;
+    return [x, x * x];
+}, rangeDouble(0, 1, 20)))), undefined, undefined, "y = x²"));
+
+export function __nostoc_ready() {
+}
+

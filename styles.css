@@ -1,0 +1,19 @@
+body.quarto-light #quarto-sidebar {
+  background-color: #f5f9fa;
+  border-right: 1px solid #d7e3e7 !important;
+}
+
+body.quarto-dark #quarto-sidebar {
+  background-color: #1b2225;
+  border-right: 1px solid #313d42 !important;
+}
+
+.sidebar-logo-link {
+  display: inline-flex;
+}
+
+.sidebar-logo {
+  max-width: 100%;
+  padding-bottom: 0;
+  width: 170px;
+}

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 48" width="220" height="48">
+  <g fill="none" stroke="#67e8f9" stroke-width="3" stroke-linecap="round">
+    <path d="M10 24 C 18 12, 26 12, 34 24 S 50 36, 58 24"/>
+    <path d="M14 30 C 20 22, 26 22, 32 30"/>
+  </g>
+  <circle cx="10" cy="24" r="4" fill="#22d3ee"/>
+  <circle cx="34" cy="24" r="4" fill="#67e8f9"/>
+  <circle cx="58" cy="24" r="4" fill="#22d3ee"/>
+  <text x="72" y="33" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="26" font-weight="600" fill="#f1f5f9">Nostoc</text>
+</svg>
