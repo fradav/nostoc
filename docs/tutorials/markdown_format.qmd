@@ -1,5 +1,6 @@
 ---
 title: Markdown files
+echo: true
 ---
 
 # Markdown files
@@ -87,3 +88,20 @@ header: |
 
 The setup cell's bindings are available in every cell of the page, but it
 never produces an island.
+
+## Live example
+
+These cells are authored directly in this Markdown file and rendered as
+Nostoc islands:
+
+```{nostoc}
+let slider = UI.slider(min = 1, max = 10, label = "Items")
+slider
+```
+
+```{nostoc}
+adaptive {
+    let! n = slider.Value
+    return md $"The slider is set to **{n}**."
+}
+```

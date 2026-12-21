@@ -1,5 +1,6 @@
 ---
 title: Nostoc tutorials
+echo: true
 ---
 
 Open a tutorial. Nostoc brings marimo-style reactive cells to Quarto in F#.
@@ -17,3 +18,17 @@ Recommended sequence:
 - [external dependencies](external_dependencies.html)
 - [markdown files](markdown_format.html)
 - [for Jupyter users](for_jupyter_users.html)
+
+## Try a reactive cell
+
+```{nostoc}
+let slider = UI.slider(min = 1, max = 10, label = "Items")
+slider
+```
+
+```{nostoc}
+adaptive {
+    let! n = slider.Value
+    return md $"The slider is set to **{n}**."
+}
+```

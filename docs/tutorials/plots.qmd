@@ -1,5 +1,6 @@
 ---
 title: Plots
+echo: true
 ---
 
 # Plotting

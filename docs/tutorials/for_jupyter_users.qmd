@@ -1,5 +1,6 @@
 ---
 title: Nostoc for Jupyter users
+echo: true
 ---
 
 # Nostoc for Jupyter users

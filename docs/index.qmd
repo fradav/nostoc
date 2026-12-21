@@ -1,6 +1,7 @@
 ---
 title: Make Quarto documents reactive with Nostoc
 description: F# cells, adaptive values, and browser islands share one Nostoc app across the document.
+echo: true
 format: html
 ---
 

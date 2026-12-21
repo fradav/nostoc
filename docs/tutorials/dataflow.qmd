@@ -1,5 +1,6 @@
 ---
 title: Dataflow
+echo: true
 ---
 
 # How Nostoc documents run
