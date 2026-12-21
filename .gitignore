@@ -1,0 +1,8 @@
+_extensions/nostoc/analyzer/bin/
+_extensions/nostoc/analyzer/obj/
+example_nostoc/
+example_files/
+example.html
+docs/.quarto/
+docs/_site/
+**/*_nostoc/

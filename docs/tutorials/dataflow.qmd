@@ -1,0 +1,94 @@
+---
+title: Dataflow
+---
+
+# How Nostoc documents run
+
+Reactivity in Nostoc is based on adaptive values. Widgets own a `cval`; their
+`Value` property exposes an `aval<'T>`. Adaptive computations built with
+`adaptive { ... }`, `AVal.map`, or `AVal.bind` depend on those values, and the
+browser runtime re-renders every island whose output is an adaptive value
+when it changes.
+
+## Cells and modules
+
+At render time the Nostoc analyzer parses each `{nostoc}` cell with
+FSharp.Compiler.Service and generates one F# module per cell. Each module
+opens the previous cell modules, so a binding defined in an earlier cell is
+visible in a later cell:
+
+```{nostoc}
+let period = UI.floatSlider(min = 0.5, max = 4.0, step = 0.1, value = 2.0, label = "period")
+let amplitude = UI.floatSlider(min = 0.0, max = 2.0, step = 0.1, value = 1.0, label = "amplitude")
+Layout.hstack [ box period; box amplitude ]
+```
+
+```{nostoc}
+amplitude.Value |> AVal.map (fun a -> sprintf "amplitude = %.1f" a)
+```
+
+The next cell reads both widgets with the `adaptive` computation expression
+and returns an adaptive `Html` fragment:
+
+```{nostoc}
+adaptive {
+    let! a = amplitude.Value
+    let! p = period.Value
+    let points =
+        [ for i in 0 .. 255 ->
+            let x = 2.0 * System.Math.PI * float i / 255.0
+            x, a * sin (2.0 * System.Math.PI / p * x) ]
+    return Plot.line(points, title = "sine")
+}
+```
+
+## References and definitions
+
+Like marimo, Nostoc keeps global names unique: the analyzer rejects a page
+where two cells define the same top-level name (names starting with `_` are
+private and exempt). Unlike marimo, cells are not topologically reordered:
+the generated modules are compiled in source order, so define a value before
+you use it.
+
+The adaptive graph is built at runtime by FSharp.Data.Adaptive:
+
+- widgets hold `cval`s updated inside `transact`,
+- `aval`s are derived with `AVal.map`, `AVal.bind`, or the `adaptive` CE,
+- the runtime subscribes with `AVal.addCallback` and re-renders the island
+  when the value changes.
+
+```{nostoc}
+let baseValue = UI.slider(min = 0, max = 20, label = "base")
+let doubled = baseValue.Value |> AVal.map (fun n -> n * 2)
+baseValue
+```
+
+```{nostoc}
+doubled
+```
+
+```{nostoc}
+adaptive {
+    let! n = baseValue.Value
+    return md $"The base value is **{n}** and its double is **{n * 2}**."
+}
+```
+
+## Dataflow programming
+
+The adaptive rule has useful consequences:
+
+- **One source of truth.** Widget state lives in `cval`s; derived values are
+  recomputed from it.
+- **No manual re-run.** Cells do not need a run button; changing a widget
+  invalidates the adaptive computations that read it.
+- **Composability.** Any F# function can build an `aval` from other `aval`s,
+  including `Plot.line` data, Markdown fragments, and layout nodes.
+
+```{nostoc}
+Layout.accordion [
+    "Tip: inspecting values", box (md "Return an `aval` directly from a cell (like `doubled` above) to display its current value reactively.")
+    "Tip: combining values", box (md "Use `adaptive { let! a = ...; let! b = ...; return ... }` to combine several adaptive values in one output.")
+    "Tip: adaptive inside functions", box (md "Write helper functions that take `aval`s and return an `aval`; the graph is created when the function runs.")
+]
+```

@@ -1,0 +1,56 @@
+project:
+  type: website
+  output-dir: _site
+  render:
+    - index.qmd
+    - tutorials/*.qmd
+  preview:
+    port: 7777
+
+website:
+  title: "Nostoc"
+  description: "Reactive F# cells for Quarto documents."
+  page-navigation: true
+  back-to-top-navigation: true
+  sidebar:
+    title: false
+    logo:
+      light:
+        path: assets/nostoc-light.svg
+        alt: Nostoc
+      dark:
+        path: assets/nostoc-dark.svg
+        alt: Nostoc
+    logo-href: index.qmd
+    style: "docked"
+    search: true
+    id: get-started
+    contents:
+      - href: index.qmd
+        text: Guide
+      - section: "Tutorials"
+        href: tutorials/index.qmd
+        contents:
+          - tutorials/intro.qmd
+          - tutorials/dataflow.qmd
+          - tutorials/ui.qmd
+          - tutorials/markdown.qmd
+          - tutorials/plots.qmd
+          - tutorials/layout.qmd
+          - tutorials/cell_options.qmd
+          - tutorials/fileformat.qmd
+          - tutorials/external_dependencies.qmd
+          - tutorials/markdown_format.qmd
+          - tutorials/for_jupyter_users.qmd
+
+format:
+  html:
+    theme:
+      light: zephyr
+      dark: darkly
+    respect-user-color-scheme: true
+    css: styles.css
+    toc: true
+    code-tools: true
+    code-fold: true
+    code-summary: "Show the code"

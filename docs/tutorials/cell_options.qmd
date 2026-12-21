@@ -1,0 +1,130 @@
+---
+title: Cell options
+---
+
+# Cell options
+
+Cell options are written as `#|` lines at the top of a `{nostoc}` cell, or as
+attributes on the fence. Document-level options go in the YAML front matter.
+
+## Echoing and hiding code
+
+By default a cell's code is hidden and its output is shown. Add
+`#| echo: true` to display the code:
+
+```{nostoc}
+#| echo: true
+let hidden = 40 + 2
+hidden
+```
+
+`#| hide-code: true` hides the code even when `echo` is requested; `#| editor: true`
+is a synonym for showing the code:
+
+```{nostoc}
+#| echo: true
+#| hide-code: true
+"Code is hidden; only this output is shown."
+```
+
+## Hiding output
+
+`#| output: false` and `#| hide-output: true` keep the code but suppress the
+island output:
+
+```{nostoc}
+#| echo: true
+#| output: false
+"This cell echoes its code but hides its output."
+```
+
+```{nostoc}
+#| echo: true
+#| hide-output: true
+"Output hidden with hide-output."
+```
+
+`#| include: false` removes both the code and the output from the document.
+
+## Disabling execution
+
+`#| eval: false` skips the cell's output while keeping its declarations
+available to later cells:
+
+```{nostoc}
+#| echo: true
+#| eval: false
+let skipped = 42
+"This output is skipped because eval: false."
+```
+
+```{nostoc}
+#| echo: true
+skipped + 1
+```
+
+`#| disabled: true` behaves like `eval: false`.
+
+## Unparsable cells
+
+`#| unparsable: true` shows the cell source as-is and excludes it from the
+F# compilation:
+
+```{nostoc}
+#| echo: true
+#| unparsable: true
+this is not valid F# (
+```
+
+## Naming and columns
+
+`#| name: my-cell` adds a `data-nostoc-name` attribute to the cell's island,
+and `#| column: 2` adds a `data-nostoc-column` attribute for custom styling:
+
+```{nostoc}
+#| echo: true
+#| name: named-cell
+#| column: 2
+"The island carries `data-nostoc-name` and `data-nostoc-column`."
+```
+
+## Document options
+
+In the YAML front matter you can set:
+
+- `eval: false` to disable execution for the whole document (cells are echoed
+  when `echo: true` is set),
+- `echo: true`, `output: true`, `include: true`, `hide-code: true`, and
+  `hide-output: true` as defaults for every cell,
+- `header: |` to add a hidden setup cell before the authored cells.
+
+```yaml
+---
+title: My page
+engine: nostoc
+echo: true
+header: |
+  let greeting = "Hello from the header"
+---
+```
+
+## Errors
+
+An exception in a cell's output expression is displayed inside that cell's
+island. Other cells keep working:
+
+```{nostoc}
+#| echo: true
+failwith "This cell throws at runtime; the error is shown in its island."
+```
+
+```{nostoc}
+#| echo: true
+"Later cells still render."
+```
+
+## Non-HTML formats
+
+Nostoc cells execute in the browser, so for non-HTML formats (PDF, DOCX,
+etc.) the engine echoes the cell source by default instead of emitting
+islands.

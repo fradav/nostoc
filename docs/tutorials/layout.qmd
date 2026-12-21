@@ -1,0 +1,153 @@
+---
+title: Layout
+---
+
+# Layout
+
+Nostoc provides helpers to lay out outputs in rows and columns, accordions,
+tabs, and callouts.
+
+## Rows and columns
+
+Arrange objects into rows and columns with `Layout.hstack` and
+`Layout.vstack`:
+
+```{nostoc}
+Layout.hstack(
+    [ box (UI.text(label = "hello")); box (UI.slider(min = 1, max = 10, label = "slider")) ],
+    justify = "start"
+)
+```
+
+```{nostoc}
+Layout.vstack [ box (UI.text(label = "world")); box (UI.number(min = 1.0, max = 10.0, label = "number")) ]
+```
+
+Combine `hstack` with `vstack` to make grids:
+
+```{nostoc}
+Layout.vstack [
+    box (Layout.hstack [ box (UI.text(label = "hello")); box (UI.slider(min = 1, max = 10, label = "slider")) ])
+    box (Layout.hstack [ box (UI.text(label = "world")); box (UI.number(min = 1.0, max = 10.0, label = "number")) ])
+]
+```
+
+### Customization
+
+The presentation of stacked elements can be customized with `justify`,
+`align`, `gap`, and `wrap`:
+
+```{nostoc}
+let justify = UI.dropdown(options = [ "start"; "center"; "end"; "space-between"; "space-around" ], value = "space-between", label = "justify")
+let align = UI.dropdown(options = [ "start"; "center"; "end"; "stretch" ], value = "center", label = "align")
+let gap = UI.number(min = 0.0, max = 2.0, step = 0.25, value = 0.5, label = "gap")
+let wrap = UI.checkbox(label = "wrap")
+Layout.hstack [ box justify; box align; box gap; box wrap ]
+```
+
+```{nostoc}
+let size = UI.slider(min = 60, max = 200, value = 80, label = "box size")
+size
+```
+
+```{nostoc}
+adaptive {
+    let! j = justify.Value
+    let! a = align.Value
+    let! g = gap.Value
+    let! w = wrap.Value
+    let! s = size.Value
+    let boxes : obj list =
+        [ for i in 1 .. 4 ->
+            html (sprintf "<div style='min-width:%dpx;min-height:%dpx;background:#f59e0b;color:#111;display:flex;align-items:center;justify-content:center;border-radius:4px'>%d</div>" (s + i * 10) (s + i * 10) i) ]
+    return Layout.hstack(boxes, justify = j, align = a, gap = g, wrap = w)
+}
+```
+
+```{nostoc}
+adaptive {
+    let! a = align.Value
+    let! g = gap.Value
+    let! s = size.Value
+    let boxes : obj list =
+        [ for i in 1 .. 4 ->
+            html (sprintf "<div style='min-width:%dpx;min-height:%dpx;background:#60a5fa;border-radius:4px'></div>" (s + i * 10) (s + i * 10)) ]
+    return Layout.vstack(boxes, align = a, gap = g)
+}
+```
+
+**Justifying `Html`.** While you can center or right-justify any object using
+`Layout.hstack`, `Html` fragments have shortcuts via `Center()`, `Right()`,
+and `Left()`:
+
+```{nostoc}
+(md "This markdown is centered.").Center()
+```
+
+```{nostoc}
+(md "This markdown is right-justified.").Right()
+```
+
+## Accordion
+
+Create expandable shelves of content with `Layout.accordion`:
+
+```{nostoc}
+Layout.accordion [
+    "Multiple items", box (md "By default, only one item can be open at a time.")
+    "Allow multiple items to be open", box (md "Pass `multiple = true` to allow several items open at once.")
+]
+```
+
+```{nostoc}
+Layout.accordion(
+    [ "First", box (md "First panel."); "Second", box (md "Second panel.") ],
+    multiple = true
+)
+```
+
+## Tabs
+
+Use `Layout.tabs` to display multiple objects in a single tabbed output:
+
+```{nostoc}
+let settings =
+    Layout.vstack [
+        box (md "**Edit User**")
+        box (UI.text(label = "First Name"))
+        box (UI.text(label = "Last Name"))
+    ]
+let organization =
+    Layout.vstack [
+        box (md "**Edit Organization**")
+        box (UI.text(label = "Organization Name"))
+        box (UI.number(min = 0.0, max = 1000.0, label = "Number of employees"))
+    ]
+Layout.tabs [ "🧙‍♀ User", box settings; "🏢 Organization", box organization ]
+```
+
+## Callout
+
+Turn any Markdown or HTML into an emphasized callout with the `Callout`
+method:
+
+```{nostoc}
+let calloutKind = UI.dropdown(options = [ "neutral"; "warn"; "success"; "info"; "danger" ], value = "info", label = "kind")
+calloutKind
+```
+
+```{nostoc}
+adaptive {
+    let! k = calloutKind.Value
+    let body = "**This is a callout!**\n\nYou can turn any Markdown or HTML into an emphasized callout. This one is: " + k
+    return (md body).Callout(kind = k)
+}
+```
+
+## Tree
+
+Display a nested value with `Layout.tree`:
+
+```{nostoc}
+Layout.tree [ 1; 2; 3 ]
+```

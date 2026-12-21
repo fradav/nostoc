@@ -1,0 +1,116 @@
+---
+title: Nostoc for Jupyter users
+---
+
+# Nostoc for Jupyter users
+
+This page explains important differences between Jupyter and Nostoc. If you
+are familiar with Jupyter and are trying Nostoc for the first time, read on.
+
+## Reactive execution
+
+The biggest difference between Jupyter and Nostoc is *reactive execution*.
+
+Try moving the slider in the next cell:
+
+```{nostoc}
+let x = UI.slider(min = 0, max = 10, value = 2, label = "x")
+x
+```
+
+```{nostoc}
+adaptive {
+    let! value = x.Value
+    return sprintf "y = x + 1 = %d" (value + 1)
+}
+```
+
+Nostoc reacts to the change in `x` and automatically recalculates `y`.
+
+**Explanation.** Widgets expose `Value : aval<'T>`. Adaptive computations
+built with `adaptive { ... }`, `AVal.map`, or `AVal.bind` depend on those
+values; the runtime re-renders the affected islands when the value changes.
+In contrast, Jupyter requires you to manually run each cell.
+
+### Why?
+
+Reactive execution frees you from the tedious task of manually re-running
+cells. It also keeps code and outputs in sync:
+
+- You don't have to worry about whether you forgot to re-run a cell.
+- Widgets and derived values share one adaptive graph.
+
+## Interactive elements built in
+
+Nostoc comes with a library of UI elements that are synchronized with F#
+through FSharp.Data.Adaptive:
+
+```{nostoc}
+let slider = UI.slider(min = 1, max = 10, label = "$x$")
+slider
+```
+
+```{nostoc}
+slider.Value |> AVal.map (fun n -> sprintf "slider value = %d" n)
+```
+
+**Explanation.** Use `UI.slider`, `UI.text`, `UI.dropdown`, and friends to
+create widgets. Their `Value` is an `aval`, so interactions automatically
+update every adaptive computation that reads it.
+
+In contrast, Jupyter's lack of reactivity makes IPyWidgets difficult to use.
+
+## Shareable as documents
+
+Nostoc cells run inside a Quarto document. Render it with
+
+```bash
+quarto render index.qmd
+```
+
+and publish the resulting HTML and `<doc>_nostoc/` directory. The page is a
+normal Quarto document that also happens to be interactive.
+
+## Cell order
+
+Nostoc compiles cells in source order: a binding must be defined in an
+earlier cell before a later cell can use it.
+
+```{nostoc}
+let z = UI.slider(min = 1, max = 10, label = "$z$")
+z
+```
+
+```{nostoc}
+adaptive {
+    let! value = z.Value
+    return md $"z squared is **{value * value}**"
+}
+```
+
+In contrast, Jupyter notebooks implicitly assume a top-to-bottom execution
+order, while marimo reorders cells topologically.
+
+## Re-assigning variables
+
+Top-level names must be unique across the cells of a page. The analyzer
+rejects a page where two cells define the same name:
+
+```{nostoc}
+let df = 0
+df
+```
+
+Defining `df` again in a later cell would be an error. Prefix helper names
+with `_` to make them cell-private and reusable:
+
+```{nostoc}
+let _helper = 10
+_helper + 1
+```
+
+## No server-side kernel
+
+Nostoc compiles cells with Fable and runs them in the browser. There is no
+Python or .NET process executing cells during the reader's visit, and for
+non-HTML formats the engine echoes the cell source instead of evaluating it.

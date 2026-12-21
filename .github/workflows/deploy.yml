@@ -1,0 +1,41 @@
+name: documentation
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Setup Quarto
+        uses: quarto-dev/quarto-actions/setup@v2
+        with:
+          version: 1.11.9
+
+      - name: Restore Fable tool
+        run: dotnet tool restore
+        working-directory: _extensions/nostoc/assets
+
+      - name: Build analyzer
+        run: dotnet build _extensions/nostoc/analyzer/NostocAnalyzer.fsproj --nologo
+
+      - name: Render documentation
+        run: quarto render
+        working-directory: docs
+
+      - name: Deploy to GitHub Pages
+        uses: JamesIves/github-pages-deploy-action@800bbc83122db9d4c38fcd284782d5afe62e52df # releases/v4
+        with:
+          branch: gh-pages
+          folder: docs/_site

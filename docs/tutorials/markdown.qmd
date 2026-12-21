@@ -1,0 +1,130 @@
+---
+title: Markdown
+---
+
+# Hello, Markdown!
+
+Use Nostoc's `md` function to write Markdown. It renders to HTML in the
+browser runtime. Inline math such as $f : \mathbf{R} \to \mathbf{R}$ is
+passed through to MathJax.
+
+```{nostoc}
+md """
+# Hello, Markdown!
+
+Use `md` to embed rich text into a Nostoc cell. The runtime supports
+headings, **bold**, *italic*, ~~strikethrough~~, `inline code`, lists,
+tables, blockquotes, links, images, and fenced code blocks.
+"""
+```
+
+## Lists, tables, and code
+
+```{nostoc}
+md """
+- lists
+- with several items
+
+1. ordered
+2. items
+
+| Language | Reactive engine |
+|----------|-----------------|
+| F#       | FSharp.Data.Adaptive |
+| Python   | marimo |
+
+> Blockquotes work too.
+"""
+```
+
+## LaTeX
+
+You can embed LaTeX in Markdown. For example,
+
+```{nostoc}
+md """$f : \mathbf{R} \to \mathbf{R}$"""
+```
+
+renders inline math, while
+
+```{nostoc}
+md """
+\[
+f : \mathbf{R} \to \mathbf{R}
+\]
+"""
+```
+
+renders display math.
+
+```{nostoc}
+Layout.accordion [
+    "Tip: triple-quoted strings", box (md "Use `\"\"\"...\"\"\"` strings to avoid escaping backslashes when writing LaTeX.")
+    "Note: MathJax", box (md "The runtime asks MathJax to typeset islands after each render. Quarto loads MathJax when the page contains math.")
+]
+```
+
+## Interpolating values
+
+Interpolate F# values into Markdown with F# interpolated strings. Strings
+are inserted as text; `Html` fragments (including plots and layouts) and
+widgets are embedded as rendered HTML:
+
+```{nostoc}
+let leaves = UI.slider(min = 1, max = 32, label = "🍃: ")
+md $"""
+### UI elements
+
+A `UI` widget embedded in Markdown:
+
+{leaves}
+"""
+```
+
+```{nostoc}
+adaptive {
+    let! n = leaves.Value
+    return md ("Your leaves: " + String.replicate n "🍃")
+}
+```
+
+`Html` fragments embed the same way:
+
+```{nostoc}
+let curve = Plot.line([ for i in 0 .. 40 -> let x = float i / 5.0 in x, sin x ], title = "sin(x)", height = 240)
+md $"""
+### Plots
+
+A plot embedded in Markdown:
+
+{curve}
+"""
+```
+
+Other values can be formatted with `sprintf` or `string` before
+interpolation, or returned directly as a cell output.
+
+## Putting it all together
+
+Here is a more interesting example that combines Markdown, LaTeX, widgets,
+and a plot whose contents depend on the widget values:
+
+```{nostoc}
+let amplitude = UI.floatSlider(min = 0.5, max = 2.0, step = 0.1, value = 1.0, label = "amplitude")
+let period = UI.floatSlider(min = 1.0, max = 12.0, step = 0.5, value = 6.0, label = "period")
+Layout.hstack [ box amplitude; box period ]
+```
+
+```{nostoc}
+adaptive {
+    let! a = amplitude.Value
+    let! p = period.Value
+    let points =
+        [ for i in 0 .. 255 ->
+            let x = 2.0 * System.Math.PI * float i / 255.0
+            x, a * sin (2.0 * System.Math.PI / p * x) ]
+    let graph = Plot.line(points, title = "sine", height = 280)
+    let formula = sprintf "$$f(x) = %.1f\\sin\\left(\\frac{2\\pi}{%.1f}x\\right)$$" a p
+    return md ("### A sin curve\n\n" + formula + "\n\n" + string graph + "\n\nwith $x$ ranging from $0$ to $2\\pi$.")
+}
+```

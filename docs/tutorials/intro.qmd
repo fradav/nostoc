@@ -1,0 +1,156 @@
+---
+title: Intro
+---
+
+```{nostoc}
+md "# Welcome to Nostoc! 🌊🍃"
+```
+
+```{nostoc}
+let slider = UI.slider(min = 1, max = 22, label = "leaves")
+slider
+```
+
+```{nostoc}
+adaptive {
+    let! n = slider.Value
+    return md ("#" + String.replicate n "🍃")
+}
+```
+
+```{nostoc}
+Layout.accordion [
+    "Tip: cells compile to F# modules", box (md "Every `{nostoc}` cell becomes an F# module compiled by Fable to browser ESM. Declarations from earlier cells are in scope in later cells.")
+    "Tip: adaptive values", box (md "A widget's `Value` is an `aval<'T>`. An `adaptive { ... }` computation subscribes to it, and the island re-renders when the value changes.")
+]
+```
+
+```{nostoc}
+(md "This is a tutorial page. Edit the `.qmd` source and re-render to experiment.").Callout(kind = "info")
+```
+
+## 1. Reactive execution
+
+A Nostoc document is made up of small blocks of F# code called cells.
+
+Each cell is compiled into a module. Definitions from earlier cells are
+opened into later cells, so state is shared across the page. When a widget
+changes, the `aval` values derived from it recompute, and every island whose
+output depends on those values re-renders.
+
+```{nostoc}
+let changed = UI.checkbox(label = "changed", value = false)
+changed
+```
+
+```{nostoc}
+adaptive {
+    let! on = changed.Value
+    let message =
+        if on then
+            "**✨ Nice!** `changed` is now `true`. This cell reacted to the checkbox."
+        else
+            "**🌊 See it in action.** Check `changed` above; this cell updates automatically."
+    return md message
+}
+```
+
+Reactivity is provided by FSharp.Data.Adaptive: `cval`, `aval`, `transact`,
+`AVal.map`, `AVal.bind`, `AVal.addCallback`, and the `adaptive` computation
+expression. There is no hand-rolled dependency graph or cell re-run scheduler.
+
+```{nostoc}
+Layout.accordion [
+    "Tip: execution order", box (md "Nostoc compiles cells in source order: a binding must be defined in an earlier cell before a later cell can use it.")
+    "Tip: unique names", box (md "Top-level names must be unique across cells. Names starting with `_` are treated as cell-private and may be reused.")
+    "Tip: encapsulation", box (md "Put helpers in functions, records, or modules to keep the number of top-level names small.")
+]
+```
+
+## 2. UI elements
+
+Cells can output interactive UI elements. Interacting with a UI element
+updates its adaptive value, and every adaptive computation that reads it
+recomputes.
+
+```{nostoc}
+let icon = UI.dropdown(options = [ "🍃"; "🌊"; "✨" ], value = "🍃")
+icon
+```
+
+```{nostoc}
+let repetitions = UI.slider(min = 1, max = 16, label = "repetitions")
+repetitions
+```
+
+```{nostoc}
+adaptive {
+    let! i = icon.Value
+    let! n = repetitions.Value
+    return md ("# " + String.replicate n i)
+}
+```
+
+## 3. Nostoc is just F#
+
+Nostoc cells are ordinary F# code, compiled by Fable to browser JavaScript.
+There is no custom cell syntax: you write F# expressions, `let` bindings,
+functions, records, and types. Values are F# values; widgets are F# handles
+whose `Value` is an `aval<'T>`.
+
+The generated `.qmd` source is:
+
+- easy to version with git, yielding minimal diffs,
+- legible for both humans and machines,
+- formattable with your F# formatter of choice, and
+- rendered by Quarto as a normal HTML document with reactive islands.
+
+## 4. Running documents
+
+Render a document once with:
+
+```bash
+quarto render index.qmd
+```
+
+Or preview it with live reload:
+
+```bash
+quarto preview index.qmd
+```
+
+The browser app is emitted next to the HTML output in `<doc>_nostoc/`.
+
+## 5. The `nostoc` cell
+
+Add a cell with the `nostoc` fence:
+
+````markdown
+```{nostoc}
+let answer = 6 * 7
+answer
+```
+````
+
+The trailing expression of a cell is its output. Call `display value` to add
+extra outputs. Cell options such as `#| echo: true`, `#| eval: false`, and
+`#| hide-output: true` are described in the [cell options](cell_options.html)
+tutorial.
+
+## 6. Tips for getting started
+
+```{nostoc}
+Layout.accordion [
+    "Saving and rendering", box (md "Save the `.qmd` file and run `quarto render`. The analyzer and Fable rebuild only when the document changes.")
+    "Inspecting outputs", box (md "Return a widget, an `Html` fragment, a string, an `aval`, or any F# value; the runtime renders each appropriately.")
+    "Errors", box (md "An exception in a cell's output expression is shown inside that cell's island; other cells keep working.")
+    "Private names", box (md "Prefix helper names with `_` when several cells need their own copy.")
+]
+```
+
+## Finally, a fun fact
+
+The name *Nostoc* is a genus of cyanobacteria whose filaments clump together
+into gelatinous colonies, often small spheres. It mirrors the marimo moss
+ball: strands of algae (or F# cells) that are greater than the sum of their
+parts when they clump together in a document.

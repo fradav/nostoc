@@ -1,0 +1,105 @@
+---
+title: File format
+---
+
+# File format
+
+Nostoc documents are ordinary Quarto Markdown (`.qmd` or `.md`) files.
+Reactive cells are written as `{nostoc}` fenced code blocks. Everything else
+is regular Quarto prose, headings, figures, and code blocks.
+
+## Example
+
+Consider a page with these cells:
+
+````markdown
+```{nostoc}
+let sayHello (name: string) = sprintf "Hello, %s!" name
+```
+
+```{nostoc}
+let text = UI.text(value = sayHello "World", label = "Greeting")
+text
+```
+
+```{nostoc}
+adaptive {
+    let! value = text.Value
+    return md ("You typed: `" + value + "`")
+}
+```
+````
+
+Here is the same sequence rendered live:
+
+```{nostoc}
+let sayHello (name: string) = sprintf "Hello, %s!" name
+```
+
+```{nostoc}
+let text = UI.text(value = sayHello "World", label = "Greeting")
+text
+```
+
+```{nostoc}
+adaptive {
+    let! value = text.Value
+    return md ("You typed: `" + value + "`")
+}
+```
+
+## How a page is compiled
+
+At render time the engine:
+
+1. collects every `{nostoc}` cell and its options,
+2. runs the F# analyzer (`FSharp.Compiler.Service`), which parses each cell
+   and generates one F# module per cell,
+3. generates `Prelude.fs`, `CellNNN.fs`, `App.fs`, and `QuartoCells.fsproj`
+   in a scratch directory,
+4. compiles the project with `dotnet fable` to browser ESM under
+   `<doc>_nostoc/`,
+5. replaces each cell in the Markdown with a `<nostoc-island>` element (and
+   its echoed source when requested), and
+6. injects the runtime stylesheet, an import map for bare npm specifiers, and
+   `<doc>_nostoc/App.js` in the page header.
+
+In the browser, `App.js` imports the cell modules in order and calls
+`Nostoc.start appId`, which hydrates every island of the page and renders the
+recorded outputs.
+
+## Properties
+
+```{nostoc}
+Layout.accordion [
+    "Cells are F# modules", box (md "Each cell becomes a module named `Cell001`, `Cell002`, and so on. The module opens the earlier cell modules, so their top-level bindings are in scope.")
+    "Cells are compiled in source order", box (md "A binding must be defined in an earlier cell before a later cell can reference it.")
+    "Global names are unique", box (md "The analyzer rejects a page where two cells define the same top-level name. Names starting with `_` are private and may be reused.")
+    "Declarations run at module load", box (md "Top-level `let` bindings and functions are compiled once when the app loads. Widgets are created at that time; adaptive outputs re-render when their `aval`s change.")
+    "Text is preserved", box (md "Echoed code is the authored source, formatted as a fenced F# block.")
+    "Setup cell", box (md "Front matter `header: |` adds a hidden `Setup` module before the authored cells; it is useful for shared imports and helpers.")
+]
+```
+
+## Generated artifacts
+
+For a document `index.qmd`, the engine writes `index_nostoc/` next to the
+HTML output with the compiled JavaScript modules (`App.js`, `Cell001.js`,
+`Prelude.js`, ...) and their source maps. Those files are the page's browser
+app and must be published with the HTML.
+
+## Privacy and reuse
+
+Prefix helper names with `_` when several cells need their own copy:
+
+```{nostoc}
+let _helper x = x + 1
+_helper 41
+```
+
+```{nostoc}
+let _helper x = x * 2
+_helper 21
+```
+
+Both cells compile and run; the analyzer treats `_helper` as cell-private.

@@ -1,0 +1,79 @@
+---
+title: External dependencies
+---
+
+# External dependencies
+
+Nostoc cells are compiled with Fable, so they can use Fable-compatible NuGet
+packages. Declare a package in a cell with a `#r "nuget: ..."` line:
+
+```fsharp
+#r "nuget: Fable.SimpleJson, 3.24.0"
+open Fable.SimpleJson
+
+let json = SimpleJson.parse """{"a": 1, "b": 2}"""
+let pairs =
+    match json with
+    | JObject fields ->
+        fields
+        |> Map.toList
+        |> List.map (fun (key, value) ->
+            match value with
+            | JNumber n -> key, int n
+            | _ -> key, 0)
+    | _ -> []
+pairs
+```
+
+The engine scans cells for `#r "nuget: Package, Version"` lines, adds the
+matching `<PackageReference>` to the generated Fable project, and strips the
+directive before the cell is parsed. The package must support Fable (pure F#
+packages generally do; .NET-only libraries do not run in the browser).
+
+## Example
+
+```{nostoc}
+#| echo: true
+#r "nuget: Fable.SimpleJson, 3.24.0"
+open Fable.SimpleJson
+
+let json = SimpleJson.parse """{"a": 1, "b": 2}"""
+let pairs =
+    match json with
+    | JObject fields ->
+        fields
+        |> Map.toList
+        |> List.map (fun (key, value) ->
+            match value with
+            | JNumber n -> key, int n
+            | _ -> key, 0)
+    | _ -> []
+pairs
+```
+
+```{nostoc}
+#| echo: true
+#r "nuget: Fable.SimpleJson, 3.24.0"
+open Fable.SimpleJson
+
+let encoded = SimpleJson.toString (JArray [ JString "a"; JNumber 2.0; JBool true ])
+encoded
+```
+
+## Browser packages
+
+The compiled JavaScript is scanned for bare npm imports. The engine writes an
+import map in the page header that resolves bare specifiers through
+[esm.sh](https://esm.sh/). The prelude itself uses this to load
+`@aardworx/wombat.adaptive` (the Fable runtime for FSharp.Data.Adaptive).
+
+## The prelude packages
+
+Every generated project already references:
+
+- `Fable.Core`
+- `Fable.Browser.Dom`
+- `Aardvark.Portable.Adaptive`
+
+so cells can use `open Fable.Core`, `open Browser.Dom`, and
+`open FSharp.Data.Adaptive` without any `#r` line.

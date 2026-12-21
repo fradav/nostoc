@@ -1,0 +1,75 @@
+---
+title: Plots
+---
+
+# Plotting
+
+Nostoc ships a small SVG plotting module in the prelude. `Plot.line`,
+`Plot.scatter`, and `Plot.bars` return `Html` fragments, so they work as cell
+outputs, inside `md` interpolation, inside layouts, and as adaptive values.
+No plotting library or external JavaScript is needed.
+
+## Line plots
+
+Return a plot as the last expression of a cell:
+
+```{nostoc}
+Plot.line([ for i in 0 .. 20 -> let x = float i in x, x * x ], title = "y = x²")
+```
+
+Plots can be driven by widgets. The adaptive computation rebuilds the plot
+whenever the slider changes:
+
+```{nostoc}
+let exponent = UI.slider(min = 1, max = 5, value = 2, label = "exponent")
+exponent
+```
+
+```{nostoc}
+adaptive {
+    let! e = exponent.Value
+    let points =
+        [ for i in 0 .. 100 ->
+            let x = -4.0 + 8.0 * float i / 100.0
+            x, x ** float e ]
+    return Plot.line(points, title = sprintf "y = x^%d" e)
+}
+```
+
+## Scatter plots and bar charts
+
+```{nostoc}
+Plot.scatter([ for i in 0 .. 30 -> let x = float i / 3.0 in x, sin x ], title = "scatter")
+```
+
+```{nostoc}
+Plot.bars([ "a"; "b"; "c"; "d" ], [ 3.0; 7.0; 4.0; 5.0 ], title = "bars")
+```
+
+## Plots inside Markdown
+
+Interpolate a plot into an `md` string to place it beside prose:
+
+```{nostoc}
+let wave = Plot.line([ for i in 0 .. 80 -> let x = float i / 10.0 in x, sin x ], title = "sin(x)", height = 240)
+md $"""
+### A sine wave
+
+{wave}
+
+The plot is an `Html` fragment interpolated into Markdown.
+"""
+```
+
+## Plot options
+
+`Plot.line`, `Plot.scatter`, and `Plot.bars` accept `width`, `height`, and
+`title` optional arguments. The SVG scales to the available width through its
+`viewBox`.
+
+```{nostoc}
+Layout.hstack [
+    box (Plot.line([ for i in 0 .. 30 -> let x = float i / 5.0 in x, sin x ], width = 360, height = 220, title = "sin"))
+    box (Plot.scatter([ for i in 0 .. 20 -> let x = float i / 3.0 in x, cos x ], width = 360, height = 220, title = "cos"))
+]
+```

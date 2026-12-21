@@ -1,0 +1,19 @@
+---
+title: Nostoc tutorials
+---
+
+Open a tutorial. Nostoc brings marimo-style reactive cells to Quarto in F#.
+
+Recommended sequence:
+
+- [intro](intro.html)
+- [dataflow](dataflow.html)
+- [ui](ui.html)
+- [markdown](markdown.html)
+- [plots](plots.html)
+- [layout](layout.html)
+- [cell options](cell_options.html)
+- [fileformat](fileformat.html)
+- [external dependencies](external_dependencies.html)
+- [markdown files](markdown_format.html)
+- [for Jupyter users](for_jupyter_users.html)

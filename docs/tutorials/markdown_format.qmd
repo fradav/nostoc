@@ -1,0 +1,89 @@
+---
+title: Markdown files
+---
+
+# Markdown files
+
+Nostoc documents are Quarto Markdown files. Both `.qmd` and `.md` files are
+supported: the engine claims a document when it contains `{nostoc}` cells,
+and the `nostoc` engine can also be selected explicitly in the front matter:
+
+```yaml
+---
+title: Reactive Quarto page
+engine: nostoc
+format: html
+---
+```
+
+## Creating Nostoc cells
+
+Create a cell with a `nostoc` fenced code block:
+
+````md
+```{nostoc}
+let slider = UI.slider(min = 1, max = 10, label = "Items")
+slider
+```
+````
+
+Quarto parses `#|` options at the top of the cell; the remaining lines are
+ordinary F#:
+
+````md
+```{nostoc}
+#| echo: true
+let x = 21
+x * 2
+```
+````
+
+## Hiding and disabling cells
+
+Hide the code but keep the output:
+
+````md
+```{nostoc}
+#| hide-code: true
+let answer = 42
+answer
+```
+````
+
+Disable execution of a cell:
+
+````md
+```{nostoc}
+#| eval: false
+let disabled = "no output is produced"
+disabled
+```
+````
+
+Show a cell as source even when it is not valid F#:
+
+````md
+```{nostoc}
+#| unparsable: true
+this is not valid F# (
+```
+````
+
+See [cell options](cell_options.html) for the full list.
+
+## Document header
+
+A `header` in the YAML front matter adds a hidden setup cell compiled before
+the authored cells:
+
+```yaml
+---
+title: With setup
+engine: nostoc
+header: |
+  let greeting = "Hello"
+---
+```
+
+The setup cell's bindings are available in every cell of the page, but it
+never produces an island.

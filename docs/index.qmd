@@ -1,0 +1,74 @@
+---
+title: Make Quarto documents reactive with Nostoc
+description: F# cells, adaptive values, and browser islands share one Nostoc app across the document.
+format: html
+---
+
+[Quarto](https://quarto.org/) turns Markdown into websites, books,
+presentations, and other publication formats. `nostoc-quarto` adds reactive
+F# cells to those publications.
+
+The extension compiles each document's `{nostoc}` cells with
+[Fable](https://fable.io/) into one browser app. Quarto places each cell's
+island at its authored position and publishes the surrounding document.
+
+```{nostoc}
+#| echo: true
+let slider = UI.slider(min = 1, max = 10, label = "Exclamation marks")
+slider
+```
+
+```{nostoc}
+adaptive {
+    let! n = slider.Value
+    let bangs = String.replicate n "!"
+    return md $"## Hello from Nostoc{bangs}"
+}
+```
+
+Changing the slider recomputes the dependent cell in the browser through
+[FSharp.Data.Adaptive](https://fsprojects.github.io/FSharp.Data.Adaptive/).
+
+## Install the extension
+
+Install Quarto 1.11 or newer, then copy `_extensions/nostoc` from the Nostoc
+repository into your project (the extension is not yet published to a
+`quarto add` repository).
+
+## Create a reactive page
+
+Create `index.qmd`:
+
+````markdown
+---
+title: Reactive Quarto page
+engine: nostoc
+format: html
+---
+
+```{nostoc}
+let slider = UI.slider(min = 1, max = 10, label = "Items")
+slider
+```
+
+```{nostoc}
+adaptive {
+    let! n = slider.Value
+    return md $"The slider is set to **{n}**."
+}
+```
+````
+
+Preview the page:
+
+```bash
+quarto preview
+```
+
+HTML output remains interactive in the browser. For non-HTML formats the
+engine echoes the cell source, because Nostoc cells execute in the browser
+rather than in a server-side kernel.
+
+Use the tutorials in the sidebar to explore dataflow, UI elements, Markdown,
+plots, layouts, cell options, the file format, and external dependencies
+inside Quarto.

@@ -1,0 +1,98 @@
+---
+title: "Nostoc — reactive F# cells for Quarto"
+format:
+  html:
+    toc: false
+---
+
+**Nostoc** compiles F# cells to browser JavaScript with Fable and runs them as
+reactive islands. Widgets expose FSharp.Data.Adaptive values: interacting with
+a widget updates its `cval`, adaptive computations recompute, and the affected
+islands re-render.
+
+```{nostoc}
+#| echo: true
+let squares n = [ 1 .. n ] |> List.map (fun x -> x * x)
+squares 10
+```
+
+State is shared across cells: a binding defined in one cell is visible to the
+later cells of the page.
+
+```{nostoc}
+#| echo: true
+let slider = UI.slider(min = 1, max = 10, label = "Exclamation marks")
+slider
+```
+
+The slider's `Value` is an `aval<int>`. The next cell uses the `adaptive`
+computation expression from FSharp.Data.Adaptive to react to it:
+
+```{nostoc}
+#| echo: true
+adaptive {
+    let! n = slider.Value
+    let bangs = String.replicate n "!"
+    return md $"## Hello from Nostoc{bangs}"
+}
+```
+
+`AVal.map` transforms an adaptive value; the output itself is adaptive:
+
+```{nostoc}
+#| echo: true
+slider.Value |> AVal.map (fun n -> n * 2)
+```
+
+Multiple widgets compose with `adaptive`:
+
+```{nostoc}
+#| echo: true
+let name = UI.text(label = "Name", value = "Ada")
+let excited = UI.checkbox(label = "Excited")
+let mood = UI.dropdown(options = [ "calm"; "curious"; "sleepy" ], label = "Mood")
+display name
+display excited
+display mood
+```
+
+```{nostoc}
+#| echo: true
+adaptive {
+    let! who = name.Value
+    let! loud = excited.Value
+    let! currentMood = mood.Value
+    let punctuation = if loud then "!!!" else "."
+    return md $"**{who}** feels *{currentMood}*{punctuation}"
+}
+```
+
+A button's value counts clicks, so it can drive an adaptive computation too:
+
+```{nostoc}
+#| echo: true
+let refresh = UI.button(label = "Refresh")
+refresh
+```
+
+```{nostoc}
+#| echo: true
+adaptive {
+    let! count = refresh.Value
+    let stamp = System.DateTime.Now.ToString("HH:mm:ss")
+    return md $"Refreshed **{count}** time(s); last refresh at `{stamp}`."
+}
+```
+
+Records and collections render in the cell output:
+
+```{nostoc}
+#| echo: true
+type Person = { Name: string; Age: int }
+
+let people =
+    [ { Name = "Marie"; Age = 26 }
+      { Name = "Ada"; Age = 36 } ]
+
+people
+```

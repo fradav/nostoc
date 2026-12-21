@@ -1,0 +1,142 @@
+---
+title: UI
+---
+
+# UI Elements
+
+One of Nostoc's most powerful features is first-class support for interactive
+user interface elements: interacting with a widget updates its adaptive value,
+and every adaptive computation that reads it recomputes.
+
+## Simple elements
+
+Every widget exposes a `Value : aval<'T>`.
+
+```{nostoc}
+let slider = UI.slider(min = 1, max = 10, label = "slider")
+let number = UI.number(min = 1.0, max = 10.0, step = 0.5, value = 5.0, label = "number")
+Layout.hstack [ box slider; box number ]
+```
+
+```{nostoc}
+adaptive {
+    let! s = slider.Value
+    let! n = number.Value
+    return md $"slider = **{s}**, number = **{n}**"
+}
+```
+
+### Text inputs
+
+```{nostoc}
+let text = UI.text(placeholder = "type some text ...", label = "text")
+let textArea = UI.textArea(placeholder = "type some text ...", label = "text area")
+Layout.vstack [ box text; box textArea ]
+```
+
+```{nostoc}
+adaptive {
+    let! t = text.Value
+    let! a = textArea.Value
+    return md $"text = `{t}`, text area = `{a}`"
+}
+```
+
+### Booleans and choices
+
+```{nostoc}
+let checkbox = UI.checkbox(label = "checkbox")
+let switch = UI.switch(label = "switch")
+let dropdown = UI.dropdown(options = [ "a"; "b"; "c" ], label = "dropdown")
+let radio = UI.radio(options = [ "x"; "y"; "z" ], label = "radio")
+let date = UI.date(label = "date", value = "2026-01-01")
+Layout.vstack [
+    box (Layout.hstack [ box checkbox; box switch ])
+    box (Layout.hstack [ box dropdown; box radio; box date ])
+]
+```
+
+```{nostoc}
+adaptive {
+    let! c = checkbox.Value
+    let! sw = switch.Value
+    let! d = dropdown.Value
+    let! r = radio.Value
+    let! day = date.Value
+    return md $"checkbox = **{c}**, switch = **{sw}**, dropdown = **{d}**, radio = **{r}**, date = **{day}**"
+}
+```
+
+### Sliders and buttons
+
+`UI.floatSlider` works over floats; `UI.button` counts clicks in its adaptive
+value.
+
+```{nostoc}
+let amount = UI.floatSlider(min = 0.0, max = 2.0, step = 0.1, value = 1.0, label = "amount")
+let runButton = UI.button(label = "click me")
+Layout.hstack [ box amount; box runButton ]
+```
+
+```{nostoc}
+adaptive {
+    let! a = amount.Value
+    let! count = runButton.Value
+    let message =
+        if count = 0 then "Click the run button!"
+        else sprintf "Run button was clicked %d time(s)! amount = %.1f" count a
+    return md message
+}
+```
+
+### Embedding widgets in Markdown
+
+Interpolating a widget or an `Html` fragment into an `md` string embeds it in
+the rendered Markdown:
+
+```{nostoc}
+let leaves = UI.slider(min = 1, max = 16, label = "🍃: ")
+md $"Interpolated slider: {leaves}"
+```
+
+```{nostoc}
+adaptive {
+    let! n = leaves.Value
+    return md ("Your leaves: " + String.replicate n "🍃")
+}
+```
+
+## Composite elements
+
+Nostoc is statically typed, so composite containers are ordinary F# values:
+lists, records, and `Layout` helpers. `Layout.hstack`, `Layout.vstack`,
+`Layout.accordion`, and `Layout.tabs` compose widgets and outputs into one
+fragment while each widget keeps its own adaptive `Value`.
+
+```{nostoc}
+let name = UI.text(label = "Name", value = "Ada")
+let excited = UI.checkbox(label = "Excited")
+let mood = UI.dropdown(options = [ "calm"; "curious"; "sleepy" ], label = "Mood")
+Layout.vstack [
+    box (Layout.hstack [ box name; box excited; box mood ])
+    box (md "Change any control; the message below updates.")
+]
+```
+
+```{nostoc}
+adaptive {
+    let! who = name.Value
+    let! loud = excited.Value
+    let! currentMood = mood.Value
+    let punctuation = if loud then "!!!" else "."
+    return md $"**{who}** feels *{currentMood}*{punctuation}"
+}
+```
+
+```{nostoc}
+Layout.accordion [
+    "Tip: assign widgets to bindings", box (md "Bind a widget with `let` when several cells need its `Value`.")
+    "Tip: accessing an element's value", box (md "Every widget exposes `Value : aval<'T>`; use it inside `adaptive { ... }` or with `AVal.map`.")
+    "Tip: embedding widgets in markdown", box (md "Interpolate a widget or an `Html` fragment into an `md` string to place it inline.")
+]
+```
